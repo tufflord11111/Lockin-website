@@ -674,6 +674,79 @@
         /* A sticker's die-cut edge is the colour of the page it was cut from,
            so on a dark page it must not stay white. */
         .tape svg path[stroke="#fff"], .pin svg path[stroke="#fff"] { stroke: var(--paper); }
+        /* ── Quiz ──────────────────────────────────────────── */
+        .quiz-card {
+            background: var(--paper-card); color: var(--ink);
+            border: var(--border) solid var(--ink); border-radius: 6px 8px 7px 9px / 8px 7px 9px 6px;
+            padding: 30px 30px 26px; max-width: 680px;
+            box-shadow: 0 18px 26px -18px rgba(20, 40, 80, 0.4);
+        }
+        .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+        .quiz-kick { font-family: var(--font-hand); font-size: 1.05rem; color: var(--ink-soft); margin: 0; }
+
+        /* Progress: three strips of tape, the done ones inked in. */
+        .quiz-tapes { display: flex; gap: 6px; flex: 0 0 auto; }
+        .quiz-tapes i {
+            display: block; width: 30px; height: 11px;
+            background: var(--rule); border: 1px solid var(--rule);
+            transform: rotate(-3deg);
+        }
+        .quiz-tapes i:nth-child(2) { transform: rotate(2deg); }
+        .quiz-tapes i:nth-child(3) { transform: rotate(-1.5deg); }
+        .quiz-tapes i.on { background: var(--mint); border-color: var(--ink); }
+
+        /* Each question is its own sticky note. Deliberately NOT .note: that
+           carries the hover peel, whose curled corner would sit on top of the
+           answers. */
+        .quiz-step, .quiz-result { position: relative; padding: 24px 22px 22px; }
+        .quiz-step { transform: rotate(-0.5deg); box-shadow: 0 6px 16px rgba(20, 40, 80, 0.13); color: #2B3A55; }
+        .quiz-step[data-step="1"] { background: var(--yellow); }
+        .quiz-step[data-step="2"] { background: var(--sky); transform: rotate(0.6deg); }
+        .quiz-step[data-step="3"] { background: var(--pink); transform: rotate(-0.4deg); }
+        .quiz-step h3, .quiz-result h3 {
+            margin: 0 0 16px; font-size: 1.3rem; line-height: 1.2;
+            font-weight: 800; font-variation-settings: "wdth" 110; letter-spacing: -0.02em;
+        }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+        .chip {
+            cursor: pointer; font-family: var(--font); font-size: 0.9rem; font-weight: 700;
+            color: #2B3A55; background: #FFFDF7;
+            border: 1.5px solid #2B3A55; border-radius: 999px; padding: 9px 15px;
+        }
+        .chip[aria-pressed="true"] { background: #2B3A55; color: #FFFDF7; }
+        .chip:focus-visible, .quiz-card .btn:focus-visible,
+        .quiz-range:focus-visible { outline: 3px solid #2B3A55; outline-offset: 2px; }
+        @media (prefers-reduced-motion: no-preference) {
+            .chip { transition: background-color .15s ease, color .15s ease; }
+        }
+
+        .quiz-hours {
+            display: block; font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 12px;
+        }
+        .quiz-range { width: 100%; accent-color: #2B3A55; }
+        .quiz-scale {
+            display: flex; justify-content: space-between;
+            font-size: 0.72rem; font-weight: 700; color: #4D719E; margin-top: 4px;
+        }
+
+        .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .quiz-card .btn { font-size: 0.82rem; padding: 11px 18px; }
+
+        .quiz-result { background: var(--mint); color: #2B3A55; transform: rotate(0.3deg); box-shadow: 0 6px 16px rgba(20, 40, 80, 0.13); }
+        .quiz-result .quiz-kick { color: #3C5A3F; }
+        .quiz-result p { margin: 0 0 10px; font-size: 1rem; line-height: 1.5; }
+        /* Dotted underline so it reads as "there is more here" without being a link. */
+        .quiz-math { border-bottom: 1px dashed #3C5A3F; display: inline-block; cursor: help; }
+
+        .quiz-note { max-width: 680px; margin-top: 18px; font-size: 0.82rem; }
+
+        @media (max-width: 640px) {
+            .quiz-card { padding: 22px 18px 20px; }
+            .quiz-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .quiz-actions .btn { flex: 1 1 100%; text-align: center; }
+        }
     </style>
 </head>
 
@@ -709,6 +782,7 @@
                             download>Download for Windows — free</a>
                         <a class="btn" href="#how">See how it works</a>
                     </div>
+                    <p class="small" style="margin-top:14px"><a href="#quiz">find your plan →</a></p>
                     <p class="small muted" style="max-width:46ch">Windows will warn you it's unsigned. More info → Run
                         anyway. That's the whole install.</p>
                 </div>
@@ -1184,9 +1258,11 @@
                     </details>
                     <details>
                         <summary>What does it collect?</summary>
-                        <p>No analytics, no tracking. Your email and handle, your blocklist, and how many minutes you've
-                            focused so the streak works. Nothing about which sites you visit leaves your machine. The
-                            details are in the <a href="/privacy">privacy policy</a>.</p>
+                        <p>No analytics, no tracking cookies. Your email and handle, your blocklist, and how many minutes
+                            you've focused so the streak works. Nothing about which sites you visit leaves your machine.
+                            The quiz on this website saves your three answers anonymously — no name, no email, no cookies
+                            — and the “I'd pay for this” button records only that someone clicked it. The details are in
+                            the <a href="/privacy">privacy policy</a>.</p>
                     </details>
                     <details>
                         <summary>Is there a Mac or phone version?</summary>
@@ -1211,6 +1287,70 @@
         </section>
 
         <!-- ── Download ────────────────────────────────────────────────────── -->
+        <!-- ── Quiz ────────────────────────────────────────── -->
+        <section id="quiz">
+            <div class="wrap reveal">
+                <h2>Find your plan</h2>
+                <div class="quiz-card" id="quizCard">
+                    <div class="quiz-head">
+                        <p class="quiz-kick" id="quizKick">three questions, about twenty seconds</p>
+                        <div class="quiz-tapes" id="quizTapes" role="progressbar" aria-valuemin="1"
+                            aria-valuemax="3" aria-valuenow="1" aria-label="Question 1 of 3">
+                            <i class="on" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                        </div>
+                    </div>
+
+                    <div class="quiz-step" data-step="1">
+                        <h3 id="q1Label">What eats your night?</h3>
+                        <div class="chips" role="group" aria-labelledby="q1Label">
+                            <button type="button" class="chip" aria-pressed="false" data-worst="discord">Discord</button>
+                            <button type="button" class="chip" aria-pressed="false" data-worst="youtube">YouTube</button>
+                            <button type="button" class="chip" aria-pressed="false" data-worst="tiktok">TikTok</button>
+                            <button type="button" class="chip" aria-pressed="false" data-worst="games">Games</button>
+                            <button type="button" class="chip" aria-pressed="false" data-worst="instagram">Instagram</button>
+                            <button type="button" class="chip" aria-pressed="false" data-worst="other">Something else</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-step" data-step="2" hidden>
+                        <h3 id="q2Label">How many hours a day do you lose to it?</h3>
+                        <output class="quiz-hours" id="quizHoursOut" for="quizHours">2 hours</output>
+                        <input class="quiz-range" id="quizHours" type="range" min="0" max="12" step="0.5"
+                            value="2" aria-labelledby="q2Label">
+                        <div class="quiz-scale" aria-hidden="true"><span>0</span><span>6</span><span>12</span></div>
+                        <div class="quiz-actions">
+                            <button type="button" class="btn btn-primary" data-next>Next</button>
+                            <button type="button" class="btn" data-back>Back</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-step" data-step="3" hidden>
+                        <h3 id="q3Label">Exams in the next month?</h3>
+                        <div class="chips" role="group" aria-labelledby="q3Label">
+                            <button type="button" class="chip" aria-pressed="false" data-exams="yes">Yes</button>
+                            <button type="button" class="chip" aria-pressed="false" data-exams="no">No</button>
+                        </div>
+                        <div class="quiz-actions">
+                            <button type="button" class="btn" data-back>Back</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-result" data-step="4" hidden>
+                        <p class="quiz-kick">a suggestion, not a rule</p>
+                        <h3 id="quizPlan">Your plan</h3>
+                        <p id="quizBlock"></p>
+                        <p><span class="quiz-math" id="quizMath" hidden></span></p>
+                        <div class="quiz-actions">
+                            <a class="btn btn-primary" href="https://github.com/tufflord11111/lock-in/releases/download/v1.2.7/Lock-In_1.2.7_x64_en-US.msi" download>Download for Windows — free</a>
+                            <button type="button" class="btn" id="quizRetake">Retake</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="muted quiz-note">Your three answers are saved anonymously — no name, no email, no
+                    cookies — and counted for research on how much time distractions cost students.</p>
+            </div>
+        </section>
+
         <section id="download">
             <div class="wrap cta reveal">
                 <h2>Free. 5 MB. Windows 10/11.</h2>
@@ -1311,6 +1451,157 @@
             } else {
                 cycle();
                 setInterval(cycle, 1700);
+            }
+
+            /* ── Research endpoint ──────────────────────────────────
+               One POST, three seconds, then give up. The rules make these
+               paths create-only and write-only, and the server stamps ts, so
+               there is nothing here to read back and nothing to retry.
+               Firebase is unreachable from China and from some school
+               networks, so every caller must work when this does nothing. */
+            var RESEARCH = 'https://synchrofocus-ac0f2-default-rtdb.asia-southeast1.firebasedatabase.app';
+            function research(path, body) {
+                try {
+                    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+                    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 3000) : null;
+                    var done = function () { if (timer) clearTimeout(timer); };
+                    fetch(RESEARCH + path, {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body),
+                        signal: ctrl ? ctrl.signal : undefined
+                    }).then(done, done);
+                } catch (e) {
+                    /* Blocked, offline, or no fetch. The page carries on. */
+                }
+            }
+
+            /* ── Quiz ─────────────────────────────────────────── */
+            var quizCard = document.getElementById('quizCard');
+            if (quizCard) {
+                var steps = Array.prototype.slice.call(quizCard.querySelectorAll('[data-step]'));
+                var tapes = Array.prototype.slice.call(document.getElementById('quizTapes').children);
+                var tapeBar = document.getElementById('quizTapes');
+                var kick = document.getElementById('quizKick');
+                var hoursInput = document.getElementById('quizHours');
+                var hoursOut = document.getElementById('quizHoursOut');
+                var answers = { worstApp: null, hoursLost: 2, examsSoon: null };
+                var sent = false;   /* one write per page load, retake included */
+
+                var showStep = function (n) {
+                    steps.forEach(function (el) { el.hidden = Number(el.dataset.step) !== n; });
+                    tapes.forEach(function (t, i) { t.classList.toggle('on', i < Math.min(n, 3)); });
+                    if (n <= 3) {
+                        tapeBar.setAttribute('aria-valuenow', String(n));
+                        tapeBar.setAttribute('aria-label', 'Question ' + n + ' of 3');
+                        kick.textContent = 'three questions, about twenty seconds';
+                    } else {
+                        kick.textContent = 'here\u2019s what i\u2019d try';
+                    }
+                    var head = steps.filter(function (el) { return Number(el.dataset.step) === n; })[0];
+                    var h3 = head && head.querySelector('h3');
+                    if (h3) { h3.setAttribute('tabindex', '-1'); h3.focus({ preventScroll: true }); }
+                };
+
+                var hoursLabel = function (v) {
+                    if (v === 0) return 'none';
+                    return (v % 1 ? v.toFixed(1) : String(v)) + (v === 1 ? ' hour' : ' hours');
+                };
+                var APP_NAMES = {
+                    discord: 'Discord', youtube: 'YouTube', tiktok: 'TikTok',
+                    games: 'your games', instagram: 'Instagram', other: 'it'
+                };
+
+                /* Same session lengths as the bookshelf: 25-minute sets, 45,
+                   45 + 45, 60, 90 straight. Nothing here is a measurement —
+                   the result card says so. */
+                var planFor = function (a) {
+                    if (a.examsSoon && a.hoursLost >= 3) return '2 \u00d7 45 min, morning and night';
+                    if (a.examsSoon) return '90 min straight';
+                    if (a.hoursLost >= 3) return '2 \u00d7 45 min';
+                    if (a.hoursLost >= 1) return '45 min';
+                    return '25-min sets';
+                };
+
+                var finish = function () {
+                    var name = APP_NAMES[answers.worstApp] || 'it';
+                    document.getElementById('quizPlan').textContent = 'Your plan: ' + planFor(answers) + '.';
+                    document.getElementById('quizBlock').textContent =
+                        'Block ' + name + ' and anything you\u2019d open instead.';
+
+                    var math = document.getElementById('quizMath');
+                    if (answers.hoursLost >= 3) {
+                        /* The brief's figure is hoursLost x 30 / 2, which is
+                           HALF the monthly loss, not the whole of it. Printing
+                           that alone as "hours a month" would understate it by
+                           half, so both numbers are shown and the hover spells
+                           the arithmetic out. */
+                        var total = answers.hoursLost * 30;
+                        var half = total / 2;
+                        var fmt = function (v) { return v % 1 ? v.toFixed(1) : String(v); };
+                        math.textContent = 'That\u2019s about ' + fmt(total) +
+                            ' hours a month. Winning half of it back is ' + fmt(half) +
+                            ' \u2014 worth two 45-minute sessions a day.';
+                        math.title = answers.hoursLost + ' h a day \u00d7 30 days = ' + fmt(total) +
+                            ' h; half of that is ' + fmt(half) + ' h';
+                        math.hidden = false;
+                    } else {
+                        math.hidden = true;
+                        math.removeAttribute('title');
+                    }
+
+                    showStep(4);
+
+                    /* Only now, and only once per page load. */
+                    if (!sent) {
+                        sent = true;
+                        research('/research/quiz.json', {
+                            worstApp: answers.worstApp,
+                            hoursLost: answers.hoursLost,
+                            examsSoon: answers.examsSoon,
+                            ts: { '.sv': 'timestamp' },
+                            v: 1
+                        });
+                    }
+                };
+
+                quizCard.addEventListener('click', function (e) {
+                    var el = e.target.closest ? e.target.closest('button, [data-next], [data-back]') : null;
+                    if (!el) return;
+
+                    if (el.dataset.worst) {
+                        answers.worstApp = el.dataset.worst;
+                        quizCard.querySelectorAll('[data-worst]').forEach(function (c) {
+                            c.setAttribute('aria-pressed', String(c === el));
+                        });
+                        showStep(2);
+                    } else if (el.hasAttribute('data-next')) {
+                        answers.hoursLost = Number(hoursInput.value);
+                        showStep(3);
+                    } else if (el.hasAttribute('data-back')) {
+                        showStep(Number(el.closest('[data-step]').dataset.step) - 1);
+                    } else if (el.dataset.exams) {
+                        answers.examsSoon = el.dataset.exams === 'yes';
+                        quizCard.querySelectorAll('[data-exams]').forEach(function (c) {
+                            c.setAttribute('aria-pressed', String(c === el));
+                        });
+                        finish();
+                    } else if (el.id === 'quizRetake') {
+                        quizCard.querySelectorAll('[aria-pressed]').forEach(function (c) {
+                            c.setAttribute('aria-pressed', 'false');
+                        });
+                        answers = { worstApp: null, hoursLost: 2, examsSoon: null };
+                        hoursInput.value = '2';
+                        hoursOut.textContent = hoursLabel(2);
+                        showStep(1);
+                    }
+                });
+
+                hoursInput.addEventListener('input', function () {
+                    hoursOut.textContent = hoursLabel(Number(hoursInput.value));
+                });
+                hoursOut.textContent = hoursLabel(Number(hoursInput.value));
             }
 
             /* Fuse — observe the wrapper, not the bar: the fill is a clipped
