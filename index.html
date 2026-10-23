@@ -747,6 +747,55 @@
             .quiz-head { flex-direction: column; align-items: flex-start; gap: 10px; }
             .quiz-actions .btn { flex: 1 1 100%; text-align: center; }
         }
+        /* ── Comparison ─────────────────────────────────────── */
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+        }
+        .cmp-wrap { margin-top: 34px; }
+        .cmp {
+            width: 100%; border-collapse: collapse; text-align: left;
+            border: var(--border) solid var(--ink); border-radius: var(--radius);
+        }
+        .cmp caption { caption-side: bottom; padding-top: 14px; font-size: 0.82rem; color: var(--ink-soft); text-align: left; }
+        .cmp th, .cmp td {
+            padding: 14px 14px; vertical-align: top;
+            border-bottom: 1.5px solid var(--rule); border-right: 1.5px solid var(--rule);
+            font-size: 0.88rem; line-height: 1.45;
+        }
+        .cmp tr > *:last-child { border-right: 0; }
+        .cmp tbody tr:last-child > * { border-bottom: 0; }
+        .cmp thead th { background: var(--yellow-pale); font-weight: 800; font-size: 0.86rem; }
+        .cmp tbody th { font-weight: 800; color: var(--ink); width: 19%; }
+        .cmp td { color: var(--ink); font-weight: 500; }
+        .cmp .src { display: block; margin-top: 7px; font-size: 0.72rem; font-weight: 700; }
+        .cmp .none { color: var(--ink-soft); font-weight: 700; }
+        .cmp-after { margin-top: 18px; max-width: 62ch; }
+
+        /* Mobile: one product per card. The table is laid out as a grid with
+           its rows as display:contents, so `order` can group every cell of a
+           product together without a second copy of the markup in the DOM. */
+        @media (max-width: 760px) {
+            .cmp { display: grid; grid-template-columns: 1fr; border: 0; }
+            .cmp thead, .cmp tbody, .cmp tr { display: contents; }
+            .cmp caption { order: 9; }
+            .cmp tbody th, .cmp thead th:first-child { display: none; }
+
+            .cmp thead th { border: 0; padding: 18px 0 8px; background: none; font-size: 1.05rem; }
+            .cmp td {
+                border: var(--border) solid var(--ink); border-top: 0;
+                background: var(--paper-card);
+            }
+            .cmp tbody tr:first-child td { border-top: var(--border) solid var(--ink); }
+            .cmp td::before {
+                content: attr(data-label); display: block;
+                font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+                text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px;
+            }
+            .cmp thead th:nth-child(2), .cmp td:nth-child(2) { order: 1; }
+            .cmp thead th:nth-child(3), .cmp td:nth-child(3) { order: 2; }
+            .cmp thead th:nth-child(4), .cmp td:nth-child(4) { order: 3; }
+        }
     </style>
 </head>
 
@@ -1204,10 +1253,73 @@
             </div>
         </section>
 
-        <!-- ── p. 08 ───────────────────────────────────────────────────────── -->
-        <section id="install">
+
+        <!-- ── p. 08 ───────────────────────────────────────── -->
+        <section id="compare">
             <div class="wrap reveal">
                 <p class="page-label">p. 08</p>
+                <h2>Lock-In, Freedom, Cold Turkey — honestly</h2>
+                <div class="cmp-wrap">
+                    <table class="cmp">
+                        <caption>Every Freedom and Cold Turkey fact here was read off their own site on
+                            23 Oct 2026, and each one links to where it came from. A dash means we could not
+                            verify it on the official site, so we have not written it down.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="sr-only">Feature</span></th>
+                                <th scope="col">Lock-In</th>
+                                <th scope="col">Freedom</th>
+                                <th scope="col">Cold Turkey</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Price</th>
+                            <td data-label="Price">Free.</td>
+                            <td data-label="Price">Free tier, $0 — “Give it a try.” Premium is $3.33/month billed yearly; $8.99/month monthly; $99.50 “for life”.<a class="src" href="https://freedom.to/pricing" rel="noopener nofollow" target="_blank">freedom.to/pricing</a></td>
+                            <td data-label="Price">Blocker Free. Blocker Pro is “Pay once, own forever” — shown to us as ₫890,000. Cold Turkey prices through Paddle in local currency, so the figure you see depends on where you are.<a class="src" href="https://getcoldturkey.com/pricing/" rel="noopener nofollow" target="_blank">getcoldturkey.com/pricing</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ending a session early</th>
+                            <td data-label="Ending a session early">Only by Bail out — a 5-minute fuse that voids the session. Free.</td>
+                            <td data-label="Ending a session early">Free accounts are “limited to Start Now sessions only” and do not include Locked Mode. Locked Mode is Premium and “prevents quitting a session so you stay focused”; with it on you wait the session out, use a one-time emergency override that resets every 7 days, or End Session within the first minute.<a class="src" href="https://support.freedom.to/en/articles/13764747-what-s-included-in-free-and-premium-plans" rel="noopener nofollow" target="_blank">support.freedom.to — plans</a><a class="src" href="https://support.freedom.to/en/articles/1802927-locked-mode" rel="noopener nofollow" target="_blank">support.freedom.to — Locked Mode</a><a class="src" href="https://support.freedom.to/en/articles/4582053-ending-a-block-session" rel="noopener nofollow" target="_blank">support.freedom.to — ending a session</a></td>
+                            <td data-label="Ending a session early">A timer lock “will disable the toggle above so you can’t disable the block once started.” Unlocking early with a password is Pro only: “In the pro version, a password can be used to lock the block.”<a class="src" href="https://getcoldturkey.com/support/user-guide/" rel="noopener nofollow" target="_blank">getcoldturkey.com user guide</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Closes desktop apps</th>
+                            <td data-label="Closes desktop apps">Yes — every two seconds, for the whole session.</td>
+                            <td data-label="Closes desktop apps">Yes. “Block desktop apps” is listed in the Free plan.<a class="src" href="https://support.freedom.to/en/articles/13764747-what-s-included-in-free-and-premium-plans" rel="noopener nofollow" target="_blank">support.freedom.to — plans</a></td>
+                            <td data-label="Closes desktop apps">Yes, but Pro: “Block applications” sits under “All Free Features Plus.”<a class="src" href="https://getcoldturkey.com/pricing/" rel="noopener nofollow" target="_blank">getcoldturkey.com/pricing</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Friends / accountability</th>
+                            <td data-label="Friends / accountability">The Pack — see friends’ sessions and streaks.</td>
+                            <td data-label="Friends / accountability">“There are no streaks, points, leaderboards, or rewards.”<a class="src" href="https://freedom.to/features" rel="noopener nofollow" target="_blank">freedom.to/features</a></td>
+                            <td data-label="Friends / accountability"><span class="none">—</span> Nothing about friends, accountability, streaks or leaderboards on the official site.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Site blocking</th>
+                            <td data-label="Site blocking">Chrome only (extension).</td>
+                            <td data-label="Site blocking"><span class="none">—</span> The official site does not name the browsers it covers.</td>
+                            <td data-label="Site blocking">“Chromium browsers, Firefox, Opera, and Safari”, and the browser extension has to be installed.<a class="src" href="https://getcoldturkey.com/support/user-guide/" rel="noopener nofollow" target="_blank">getcoldturkey.com user guide</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Platforms</th>
+                            <td data-label="Platforms">Windows only, for now.</td>
+                            <td data-label="Platforms">MacOS, Windows, iOS, Android, Chromebook and Linux.<a class="src" href="https://freedom.to/" rel="noopener nofollow" target="_blank">freedom.to</a></td>
+                            <td data-label="Platforms">Windows 7–11 and macOS. “Linux, ChromeOS, Android, iOS or other operating systems are not supported.”<a class="src" href="https://getcoldturkey.com/pricing/" rel="noopener nofollow" target="_blank">getcoldturkey.com/pricing</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted cmp-after">Freedom and Cold Turkey are good tools. If you need Mac or every
+                    browser, use them.</p>
+            </div>
+        </section>
+        <!-- ── p. 09 ──────────────────────────────────────────────────────────── -->
+        <section id="install">
+            <div class="wrap reveal">
+                <p class="page-label">p. 09</p>
                 <h2>The install, honestly</h2>
                 <p class="lede" style="margin-top:16px">Windows will say "Windows protected your PC". Click
                     <b>More info</b>, then <b>Run anyway</b>.</p>
@@ -1227,10 +1339,10 @@
             </div>
         </section>
 
-        <!-- ── p. 09 ───────────────────────────────────────────────────────── -->
+        <!-- ── p. 10 ───────────────────────────────────────────────────────── -->
         <section id="who">
             <div class="wrap reveal">
-                <p class="page-label">p. 09</p>
+                <p class="page-label">p. 10</p>
                 <h2>Why this exists</h2>
                 <p class="lede" style="margin-top:16px">I built this because I'm someone who loses whole evenings to the
                     same four apps. I tried every blocker; I always found the pause button. This is the version without
@@ -1241,7 +1353,7 @@
         <!-- ── FAQ ─────────────────────────────────────────────────────────── -->
         <section id="faq">
             <div class="wrap reveal">
-                <p class="page-label">p. 10</p>
+                <p class="page-label">p. 11</p>
                 <h2>Questions</h2>
                 <div class="faq">
                     <details>
