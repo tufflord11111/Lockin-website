@@ -98,6 +98,10 @@
 
         /* ── Base ───────────────────────────────────────────────────────────── */
         *, *::before, *::after { box-sizing: border-box; }
+        /* An author `display` beats the hidden attribute's UA rule, which left
+           [hidden] buttons and inline-blocks (the Pack Pro button, the quiz's
+           hover line) still painted. */
+        [hidden] { display: none !important; }
 
         html { scroll-behavior: smooth; }
 
@@ -796,6 +800,21 @@
             .cmp thead th:nth-child(3), .cmp td:nth-child(3) { order: 2; }
             .cmp thead th:nth-child(4), .cmp td:nth-child(4) { order: 3; }
         }
+        /* ── Pack Pro (fake door) ──────────────────────────────── */
+        .pro {
+            margin-top: 30px; max-width: 520px; padding: 22px 22px 20px;
+            border: 2px dashed var(--ink); border-radius: var(--radius);
+            background: transparent;
+        }
+        .pro h3 {
+            margin: 0 0 10px; font-size: 1.05rem; font-weight: 800;
+            font-variation-settings: "wdth" 110; letter-spacing: -0.01em;
+        }
+        .pro p { margin: 0 0 16px; font-size: 0.92rem; line-height: 1.5; color: var(--ink); }
+        .pro .noted {
+            margin: 0; font-family: var(--font-hand); font-size: 1.1rem; line-height: 1.4;
+            color: var(--ink);
+        }
     </style>
 </head>
 
@@ -1018,6 +1037,15 @@
                     </div>
                     <p class="muted" style="max-width:36ch;padding-top:10px">No feed, no likes, no leaderboard shouting
                         at you.</p>
+                </div>
+
+                <div class="pro" id="packPro">
+                    <h3>Pack Pro — not built yet</h3>
+                    <p>Group sessions, friend-approved unlock, scheduled sessions, full history. Maybe
+                        S$3/month. Blocking and Bail out stay free forever.</p>
+                    <button type="button" class="btn" id="payIntent">I’d pay for this</button>
+                    <p class="noted" id="payNoted" hidden>Noted. Nothing’s charged and nothing’s built —
+                        this just tells me whether to build it.</p>
                 </div>
             </div>
         </section>
@@ -1714,6 +1742,33 @@
                     hoursOut.textContent = hoursLabel(Number(hoursInput.value));
                 });
                 hoursOut.textContent = hoursLabel(Number(hoursInput.value));
+            }
+
+            /* ── Pack Pro (fake door) ─────────────────────────────
+               One click per browser, counted once. localStorage is wrapped
+               because it throws in a private window with site data blocked,
+               and a counter is not worth breaking the page over. */
+            var payBtn = document.getElementById('payIntent');
+            var payNoted = document.getElementById('payNoted');
+            if (payBtn && payNoted) {
+                var FLAG = 'lockin.payIntent';
+                var showNoted = function () {
+                    payBtn.hidden = true;
+                    payNoted.hidden = false;
+                };
+                var already = false;
+                try { already = localStorage.getItem(FLAG) === '1'; } catch (e) { /* no storage */ }
+                if (already) showNoted();
+
+                payBtn.addEventListener('click', function () {
+                    showNoted();
+                    try { localStorage.setItem(FLAG, '1'); } catch (e) { /* no storage */ }
+                    research('/research/payIntent.json', {
+                        plan: 'pack-pro-3sgd',
+                        ts: { '.sv': 'timestamp' },
+                        v: 1
+                    });
+                });
             }
 
             /* Fuse — observe the wrapper, not the bar: the fill is a clipped
