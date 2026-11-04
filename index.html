@@ -1399,8 +1399,20 @@
                     <details>
                         <summary>What if the Chrome extension isn't running?</summary>
                         <p>If you start a session that blocks websites and Lock-In can't hear the extension, it asks
-                            first. You can install it, or start apps-only: your blocked apps still close, but sites aren't
-                            blocked.</p>
+                            first. You can install it, start apps-only (your blocked apps still close, but sites aren't
+                            blocked), or use browser lockdown. If the extension stops answering during a session, Lock-In
+                            warns you and closes that browser until the session ends.</p>
+                    </details>
+                    <details>
+                        <summary>Does it block every browser?</summary>
+                        <p>Lock-In blocks sites through Web Guard, its browser extension. If you start a session with
+                            browser lockdown, browsers without a working Web Guard get a 10 second warning and are then
+                            closed, and closed again if they reopen. Anything you've typed and not sent in them is lost,
+                            so save first.</p>
+                        <p>It isn't airtight. A browser Lock-In doesn't know about stays open. Incognito is only covered
+                            if you've allowed Web Guard there. A second Chrome profile or a Guest window without Web Guard
+                            isn't blocked. And End task still stops Lock-In, and lockdown with it. We'd rather tell you
+                            that than promise otherwise.</p>
                     </details>
                     <details>
                         <summary>Does it work offline?</summary>
