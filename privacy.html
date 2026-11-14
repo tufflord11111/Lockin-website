@@ -104,7 +104,7 @@
         <a class="back" href="/">&larr; lockinme.com</a>
 
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: 23 October 2026 &bull; Applies to the Lock-In desktop app, the Lock-In web app, and the Lock-In Web Guard Chrome extension (version 1.2.1 and later)</p>
+        <p class="meta">Last updated: 15 November 2026 &bull; Applies to the Lock-In desktop app (including the parrot companion added in 1.3.0), the Lock-In web app, and the Lock-In Web Guard Chrome extension (version 1.2.1 and later)</p>
 
         <p>Lock-In is a focus tool. To do its job it needs a small account record: your handle, your blocklists, and your focus sessions. This page lists everything the apps store about you, why, for how long, and how to delete it. It describes what the software actually does, not what it might do.</p>
 
@@ -185,6 +185,11 @@
                         <td>Replaced every check-in (about every 30 seconds)</td>
                     </tr>
                     <tr>
+                        <td>Parrot companion settings</td>
+                        <td>The desktop app&rsquo;s parrot is on by default. Its settings are kept at <code>users/&lt;your user ID&gt;/config/companion</code> and hold only: <code>enabled</code> (whether the parrot shows), <code>nudgeAfterMin</code> (at most one suggestion every so many minutes, 30 to 240), <code>quietStart</code> and <code>quietEnd</code> (your quiet hours, as HH:MM), and <code>v</code> (the format version, always 1). Nothing is written until you change a setting. You can turn the parrot off with &ldquo;Show the parrot&rdquo; in the app&rsquo;s parrot settings or &ldquo;Show parrot&rdquo; in the tray menu. The parrot records nothing about what you do on your computer.</td>
+                        <td>Until you change them or delete your account</td>
+                    </tr>
+                    <tr>
                         <td>Google Calendar link</td>
                         <td>Only if you connect it: the Google Calendar embed link you paste, used to show your calendar in the desktop app. Anyone holding such a link may be able to view that calendar, so disconnect it when you no longer need it.</td>
                         <td>Until you disconnect it or delete your account</td>
@@ -209,8 +214,8 @@
 
         <h2>What stays on your device</h2>
         <ul>
-            <li><strong>Chrome extension:</strong> your Lock-In user ID, kept in the extension&rsquo;s local storage so it stays signed in. Page addresses are checked against your blocklist in memory and never saved or sent anywhere.</li>
-            <li><strong>Desktop app:</strong> a random device ID, your daily intentions and weekly plan (these are never uploaded), and a local file holding your blocklists and the current session&rsquo;s end time so blocking survives a restart.</li>
+            <li><strong>Chrome extension:</strong> your Lock-In user ID, kept in the extension&rsquo;s local storage so it stays signed in. Page addresses are checked against your blocklist in memory and never saved or sent anywhere. About every 30 seconds the extension also tells the Lock-In desktop app on the same computer which browser it is running in, its version, whether it may run in private windows, and the user ID it is signed in with. This goes over a local connection (<code>127.0.0.1</code>) that never leaves your computer, so the desktop app knows which browsers Web Guard is protecting.</li>
+            <li><strong>Desktop app:</strong> a random device ID, your daily intentions and weekly plan (these are never uploaded), and a local file holding your blocklists and the current session&rsquo;s end time so blocking survives a restart. The parrot&rsquo;s branch height and a copy of its settings are also kept on this PC only; the branch height is never uploaded.</li>
             <li><strong>Web app:</strong> a random device ID.</li>
         </ul>
         <p>This local data is removed when you uninstall the app or extension, or clear the browser&rsquo;s site data.</p>
