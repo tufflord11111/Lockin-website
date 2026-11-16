@@ -988,9 +988,10 @@
                     </div>
                     <div>
                         <div class="step-n">3</div>
-                        <h3>Your Chrome tabs hit a wall.</h3>
-                        <p class="small">The extension redirects blocked sites to a dead end for as long as the session
-                            lasts.</p>
+                        <h3>Your browser tabs hit a wall.</h3>
+                        <p class="small">Web Guard, the extension for Chrome, Edge and Brave, redirects blocked sites to
+                            a dead end for as long as the session lasts. Browsers without it get a 10 second warning,
+                            then close.</p>
                         <div class="shot"><img src="shot-sites.webp" width="470" height="310" loading="lazy" decoding="async"
                                 alt="The blocked websites list in Lock-In."></div>
                     </div>
@@ -1327,7 +1328,7 @@
                         </tr>
                         <tr>
                             <th scope="row">Site blocking</th>
-                            <td data-label="Site blocking">Chrome only (extension).</td>
+                            <td data-label="Site blocking">Chrome, Edge and Brave, through the Web Guard extension.</td>
                             <td data-label="Site blocking"><span class="none">—</span> The official site does not name the browsers it covers.</td>
                             <td data-label="Site blocking">“Chromium browsers, Firefox, Opera, and Safari”, and the browser extension has to be installed.<a class="src" href="https://getcoldturkey.com/support/user-guide/" rel="noopener nofollow" target="_blank">getcoldturkey.com user guide</a></td>
                         </tr>
@@ -1395,26 +1396,27 @@
                             keep the other. From 1.3.0 there is a single installer.</p>
                     </details>
                     <details>
-                        <summary>What if the Chrome extension isn't running?</summary>
-                        <p>If you start a session that blocks websites and Lock-In can't hear the extension, it asks
-                            first. You can install it, start apps-only (your blocked apps still close, but sites aren't
-                            blocked), or use browser lockdown. If the extension stops answering during a session, Lock-In
-                            warns you and closes that browser until the session ends.</p>
+                        <summary>What if Web Guard isn't running?</summary>
+                        <p>Then that browser closes. Every session that blocks websites closes the browsers that aren't
+                            running Web Guard signed in to your account, after a 10 second warning. Lock-In doesn't ask
+                            first. If Web Guard stops answering mid-session, that browser gets the same warning and is
+                            closed until the session ends. A session that blocks only apps closes no browsers.</p>
                     </details>
                     <details>
                         <summary>Does it block every browser?</summary>
-                        <p>Lock-In blocks sites through Web Guard, its browser extension. If you start a session with
-                            browser lockdown, browsers without a working Web Guard get a 10 second warning and are then
-                            closed, and closed again if they reopen. Anything you've typed and not sent in them is lost,
-                            so save first.</p>
+                        <p>Lock-In blocks sites through Web Guard, its extension for Chrome, Edge and Brave. In every
+                            session that blocks websites, a browser not running Web Guard signed in to your account gets
+                            a 10 second warning and is then closed, and closed again if it reopens. Anything you've typed
+                            and not sent in it is lost, so save first. Sessions that block only apps close no
+                            browsers.</p>
                         <p>It isn't airtight. A browser Lock-In doesn't know about stays open. Incognito is only covered
-                            if you've allowed Web Guard there. A second Chrome profile or a Guest window without Web Guard
-                            isn't blocked. And End task still stops Lock-In, and lockdown with it. We'd rather tell you
-                            that than promise otherwise.</p>
+                            if you've allowed Web Guard there. Another Chrome profile or a Guest window isn't covered. And
+                            End task still stops Lock-In, and the browser closing with it. We'd rather tell you that than
+                            promise otherwise.</p>
                     </details>
                     <details>
                         <summary>Does it work offline?</summary>
-                        <p>App blocking, yes — completely. Site blocking, no: the Chrome extension needs a connection to
+                        <p>App blocking, yes. Site blocking, no: Web Guard needs a connection to
                             know a session is running. The app itself opens and runs offline; your dashboard, streak and
                             blocklist are stored on your computer.</p>
                     </details>
