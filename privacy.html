@@ -108,7 +108,7 @@
         <a class="back" href="/">&larr; lockinme.com</a>
 
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: 15 November 2026 &bull; Applies to the Lock-In desktop app (including the parrot companion added in 1.3.0), the Lock-In web app, and the Lock-In Web Guard Chrome extension (version 1.2.1 and later)</p>
+        <p class="meta">Last updated: 27 November 2026 &bull; Applies to the Lock-In desktop app (including the parrot companion added in 1.3.0 and the changes in 1.3.1), the Lock-In web app, and the Lock-In Web Guard Chrome extension (version 1.2.1 and later; where 1.3.1 works differently, this page says so)</p>
 
         <p>Lock-In is a focus tool. To do its job it needs a small account record: your handle, your blocklists, and your focus sessions. This page lists everything the apps store about you, why, for how long, and how to delete it. It describes what the software actually does, not what it might do.</p>
 
@@ -203,23 +203,47 @@
                         <td>A separate index that maps your lowercase handle to your user ID, so no one else can take the same handle.</td>
                         <td>Until you delete your account</td>
                     </tr>
+                    <tr>
+                        <td>Baseline answer</td>
+                        <td>Your answer to &ldquo;On a normal study day, how many hours do you lose to distractions on this laptop?&rdquo; (0&ndash;12), and from 1.3.1 when you answered it. Shown beside your focus hours in the weekly card. Asked once; you can skip it.</td>
+                        <td>Until you delete your account</td>
+                    </tr>
+                    <tr>
+                        <td>Optional study: your choice</td>
+                        <td>Whether you turned on &ldquo;Help find out whether Lock-In helps&rdquo; in Settings, and when (on or off). Off unless you turn it on.</td>
+                        <td>Until you delete your account</td>
+                    </tr>
+                    <tr>
+                        <td>Optional study: two weeks on</td>
+                        <td>If the study is on, the same hours-lost question asked once, 14 days after you turned it on: your answer, when it was asked and when you answered.</td>
+                        <td>Until you delete your account</td>
+                    </tr>
+                    <tr>
+                        <td>Pro waitlist</td>
+                        <td>If you press &ldquo;tell me when it&rsquo;s ready&rdquo;: that you&rsquo;d like to hear about Lock-In Pro, which features you&rsquo;d use and what you&rsquo;d pay a month, if you answered, the date, and whether it came from the desktop or Android app. Nothing is sold; Pro isn&rsquo;t built.</td>
+                        <td>Until you delete your account</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
         <p>Accounts created with older versions may also hold fields those versions wrote, such as an emergency-unlock expiry time or a tab-refresh signal. Current versions do not write them, and Delete Account removes them along with everything else.</p>
 
+        <h2>Optional study</h2>
+        <p>Lock-In can help find out whether it actually helps, but only if you turn it on (Settings &rarr; &ldquo;Help find out whether Lock-In helps&rdquo;; it&rsquo;s off unless you do). If it&rsquo;s on, we use your hours-lost answers (the first one, and once more two weeks later), your focus minutes per week, how many days you focus, and how often you bail out. We report them only as totals and averages across everyone who joined, and we don&rsquo;t report any figure based on fewer than 5 people. Reports never include your handle, email, user ID or anything else that identifies you. Lock-In never collects which sites you visit, so that&rsquo;s not included. You can turn it off in Settings at any time; your data is left out of every report after that. Reports already made can&rsquo;t be changed. Deleting your account deletes the answers.</p>
+
         <h2>What other users can see</h2>
         <p>These items can be read by any signed-in Lock-In user. They contain no email address or activity details.</p>
         <ul>
             <li><strong>Your display handle</strong>, so friends can see who you are in The Pack.</li>
-            <li><strong>Your online status</strong> (online, offline, or in a session) and when it last changed.</li>
             <li><strong>The handle reservation</strong>, which shows that a handle is taken and which user ID holds it.</li>
         </ul>
+        <p>Your online status (online, offline, or in a session, and when it last changed) can be read only by people you have added in The Pack. (Before 1.3.1 any signed-in user could read it.)</p>
+        <p>Adding someone sends them a friend request: your user ID, theirs, and the time. Only they can read it, and they can accept or dismiss it.</p>
 
         <h2>What stays on your device</h2>
         <ul>
-            <li><strong>Chrome extension:</strong> your Lock-In user ID, kept in the extension&rsquo;s local storage so it stays signed in. Page addresses are checked against your blocklist in memory and never saved or sent anywhere. About every 30 seconds the extension also tells the Lock-In desktop app on the same computer which browser it is running in, its version, whether it may run in private windows, and the user ID it is signed in with. This goes over a local connection (<code>127.0.0.1</code>) that never leaves your computer, so the desktop app knows which browsers Web Guard is protecting.</li>
-            <li><strong>Desktop app:</strong> a random device ID, your daily intentions and weekly plan (these are never uploaded), and a local file holding your blocklists and the current session&rsquo;s end time so blocking survives a restart. The parrot&rsquo;s branch height and a copy of its settings are also kept on this PC only; the branch height is never uploaded.</li>
+            <li><strong>Chrome extension:</strong> your Lock-In user ID, kept in the extension&rsquo;s local storage so it stays signed in. Page addresses are checked against your blocklist in memory and never saved or sent anywhere. The extension also checks in with the Lock-In desktop app on the same computer: which browser it is running in, its version, whether it may run in private windows, and the user ID it is signed in with. From 1.3.1 the check-in also carries a random ID for the browser profile (not tied to you or the PC), how many browser windows the extension can see, whether it is blocking right now, and whether it can reach every site; it is sent about every 15 seconds and when a window opens or closes (earlier versions: about every 30 seconds). The desktop app answers with whether a session is running on this PC and when it ends, so the extension can block for it. This goes over a local connection (<code>127.0.0.1</code>) that never leaves your computer.</li>
+            <li><strong>Desktop app:</strong> a random device ID, your daily intentions and weekly plan (these are never uploaded), and a local file holding your blocklists and the current session&rsquo;s end time so blocking survives a restart. The parrot&rsquo;s branch height and a copy of its settings are also kept on this PC only; the branch height is never uploaded. From 1.3.1 it also keeps your Pro waitlist answer (<code>lockin.proInterest</code>) and whether the waitlist card and the two-week question were already shown (<code>lockin.proAsked</code>, <code>lockin.proDue</code>, <code>lockin.followupSkipped</code>).</li>
             <li><strong>Web app:</strong> a random device ID.</li>
         </ul>
         <p>This local data is removed when you uninstall the app or extension, or clear the browser&rsquo;s site data.</p>
@@ -251,7 +275,7 @@
             you picked, the number of hours you set on the slider, and whether you said exams are coming. Nothing
             else — no name, no email, no cookies, no IP address, no browser details, no free text. The database
             rules reject any record that carries anything beyond those three answers, a server timestamp and a
-            version number. They are counted for research on how much time distractions cost students.</p>
+            version number. They are counted to see how much time distractions cost students.</p>
         <p><b>The “I'd pay for this” button on Pack Pro.</b> Clicking it records that someone clicked it,
             and nothing more — no name, no email, no payment details. Nothing is charged and Pack Pro is not
             built. Your browser remembers the click locally so the button stays in its clicked state; that flag
@@ -269,7 +293,7 @@
         <h2>Contact</h2>
         <p>Questions, data requests, or deletion requests: <a href="mailto:privacy@lockinme.com">privacy@lockinme.com</a></p>
 
-        <footer>Lock-In &bull; lockinme.com &bull; Last updated 23 October 2026</footer>
+        <footer>Lock-In &bull; lockinme.com &bull; Last updated 27 November 2026</footer>
     </main>
 </body>
 

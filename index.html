@@ -182,6 +182,16 @@
         .btn-yellow { background: var(--yellow); color: #2B3A55; border-color: #2B3A55; }
         .btn-yellow:hover { background: #2B3A55; color: var(--yellow); }
 
+        /* Microsoft Store badge (Microsoft's own artwork, unaltered) + the
+           installer as a smaller second option underneath. */
+        .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+        .get p { margin: 0; max-width: 52ch; }
+        .store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+        .store-badge img { display: block; height: 56px; width: auto; }
+        .store-badge:hover { transform: translateY(-1px); }
+        .nav .store-badge img { height: 40px; }
+        .cta .get { align-items: center; margin: 18px auto 0; }
+
         /* ── Header ─────────────────────────────────────────────────────────── */
         header {
             position: sticky; top: 0; z-index: 50;
@@ -858,9 +868,7 @@
                 <a href="#looks">Looks</a>
                 <a href="#faq">FAQ</a>
             </div>
-            <a class="btn btn-yellow"
-                href="https://github.com/tufflord11111/lock-in/releases/download/v1.3.0/Lock-In_1.3.0_x64-setup.exe"
-                download>Download free</a>
+            <a class="store-badge nav-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
         </nav>
     </header>
 
@@ -872,16 +880,16 @@
                     <h1>Press Start.<br>Discord dies.</h1>
                     <p class="lede" style="margin-top:20px">Lock-In force-closes the apps and sites on your list every
                         two seconds, for the whole session. No pause button. The way out in the app is a five-minute fuse
-                        that throws the session away. Free. Windows. 13&nbsp;MB.</p>
+                        that throws the session away. Free. Windows 10/11.</p>
+                    <div class="get" style="margin-top:26px">
+                        <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
+                        <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
+                        <p class="small muted">Windows may show a SmartScreen prompt for the installer: click <b>More info</b> → <b>Run anyway</b>.</p>
+                    </div>
                     <div class="hero-buttons">
-                        <a class="btn btn-primary"
-                            href="https://github.com/tufflord11111/lock-in/releases/download/v1.3.0/Lock-In_1.3.0_x64-setup.exe"
-                            download>Download for Windows — free</a>
                         <a class="btn" href="#how">See how it works</a>
                     </div>
                     <p class="small" style="margin-top:14px"><a href="#quiz">find your plan →</a></p>
-                    <p class="small muted" style="max-width:46ch">Windows will warn you it's unsigned. More info → Run
-                        anyway. That's the whole install.</p>
                 </div>
 
                 <div class="feed-wrap">
@@ -1073,7 +1081,7 @@
 
                 <div class="pro" id="packPro">
                     <h3>Pack Pro — not built yet</h3>
-                    <p>Group sessions, friend-approved unlock, scheduled sessions, full history. Maybe
+                    <p>Group sessions and scheduled sessions. Maybe
                         S$3/month. Blocking and Bail out stay free forever.</p>
                     <button type="button" class="btn" id="payIntent">I’d pay for this</button>
                     <p class="noted" id="payNoted" hidden>Noted. Nothing’s charged and nothing’s built —
@@ -1381,14 +1389,16 @@
             <div class="wrap reveal">
                 <p class="page-label">p. 09</p>
                 <h2>The install, honestly</h2>
-                <p class="lede" style="margin-top:16px">Windows will say "Windows protected your PC". Click
-                    <b>More info</b>, then <b>Run anyway</b>.</p>
+                <p class="lede" style="margin-top:16px">Get it from the Microsoft Store: it installs like any Store app,
+                    with no "Windows protected your PC" prompt.</p>
                 <!--SMARTSCREEN-->
-                <p class="muted">Unsigned because a code-signing certificate costs about US$400. It's coming.</p>
+                <div class="get" style="margin-top:22px">
+                    <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
+                    <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
+                    <p class="small muted">The installer isn't code-signed, so Windows may say "Windows protected your PC". Click <b>More info</b> → <b>Run anyway</b>.</p>
+                    <p class="small muted">Pick one: the Microsoft Store version and the installer version are separate apps. Your account, streak and Pack sync either way.</p>
+                </div>
                 <div class="hero-buttons">
-                    <a class="btn btn-primary"
-                        href="https://github.com/tufflord11111/lock-in/releases/download/v1.3.0/Lock-In_1.3.0_x64-setup.exe"
-                        download>Download the installer — 13 MB</a>
                     <a class="btn"
                         href="https://chromewebstore.google.com/detail/pcmcaccnegefcjhdabjjfhaakjfeocea" rel="noopener">Get
                         the Chrome extension</a>
@@ -1470,8 +1480,9 @@
                     </details>
                     <details>
                         <summary>Why does Windows warn me about it?</summary>
-                        <p>The installer isn't code-signed. SmartScreen flags anything it hasn't seen before. More info →
-                            Run anyway.</p>
+                        <p>The installer isn't code-signed, so SmartScreen may say "Windows protected your PC". Install
+                            from the Microsoft Store to avoid this prompt. If you use the installer, click More info → Run
+                            anyway.</p>
                     </details>
                     <details>
                         <summary>Found a bug?</summary>
@@ -1536,27 +1547,31 @@
                         <p id="quizBlock"></p>
                         <p><span class="quiz-math" id="quizMath" hidden></span></p>
                         <div class="quiz-actions">
-                            <a class="btn btn-primary" href="https://github.com/tufflord11111/lock-in/releases/download/v1.3.0/Lock-In_1.3.0_x64-setup.exe" download>Download for Windows — free</a>
+                            <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
                             <button type="button" class="btn" id="quizRetake">Retake</button>
                         </div>
+                        <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
                     </div>
                 </div>
                 <p class="muted quiz-note">Your three answers are saved anonymously — no name, no email, no
-                    cookies — and counted for research on how much time distractions cost students.</p>
+                    cookies — and counted to see how much time distractions cost students.</p>
             </div>
         </section>
 
         <section id="download">
             <div class="wrap cta reveal">
-                <h2>Free. 13 MB. Windows 10/11.</h2>
-                <div><a class="btn btn-primary"
-                        href="https://github.com/tufflord11111/lock-in/releases/download/v1.3.0/Lock-In_1.3.0_x64-setup.exe"
-                        download>Download for Windows</a></div>
+                <h2>Free. Windows 10/11.</h2>
+                <div class="get">
+                    <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
+                    <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
+                    <p class="small muted">Windows may show a SmartScreen prompt for the installer: click <b>More info</b> → <b>Run anyway</b>.</p>
+                    <p class="small muted">Pick one: the Microsoft Store version and the installer version are separate apps. Your account, streak and Pack sync either way.</p>
+                </div>
             </div>
         </section>
     </main>
 
-    <a class="sticky-cta" id="stickyCta" href="#download">Download free · 13 MB</a>
+    <a class="sticky-cta" id="stickyCta" href="#download">Get Lock-In free</a>
 
     <footer>
         <div class="wrap">© 2026 Lock-In · Made in Singapore · <a href="/privacy">Privacy</a></div>
