@@ -34,6 +34,10 @@
             if (sessionStorage.getItem('lockin.perched')) perch.classList.add('perched');
             else sessionStorage.setItem('lockin.perched', '1');
         } catch (e) { /* no storage: it just flies in again */ }
+        /* Sprites load (and the flight starts) after the page has. */
+        var ready = function () { perch.classList.add('ready'); };
+        if (document.readyState === 'complete') ready();
+        else window.addEventListener('load', ready);
     }
 
     /* ── Ticker content ───────────────────────────────────────────── */

@@ -937,9 +937,9 @@
         @keyframes s8 { to { background-position: -1344px 0; } }
         @keyframes p-show { to { opacity: 1; } }
         @keyframes p-hide { to { opacity: 0; } }
-        .perch .sp-sleep { background-image: url(/img/parrot/sleep-1x.webp); background-image: image-set(url(/img/parrot/sleep-1x.webp) 1x, url(/img/parrot/sleep-2x.webp) 2x); }
-        .perch:not(.perched) .sp-fly { background-image: url(/img/parrot/fly-1x.webp); background-image: image-set(url(/img/parrot/fly-1x.webp) 1x, url(/img/parrot/fly-2x.webp) 2x); }
-        .perch:not(.perched) .sp-land { background-image: url(/img/parrot/land-1x.webp); background-image: image-set(url(/img/parrot/land-1x.webp) 1x, url(/img/parrot/land-2x.webp) 2x); }
+        .perch.ready .sp-sleep { background-image: url(/img/parrot/sleep-1x.webp); background-image: image-set(url(/img/parrot/sleep-1x.webp) 1x, url(/img/parrot/sleep-2x.webp) 2x); }
+        .perch.ready:not(.perched) .sp-fly { background-image: url(/img/parrot/fly-1x.webp); background-image: image-set(url(/img/parrot/fly-1x.webp) 1x, url(/img/parrot/fly-2x.webp) 2x); }
+        .perch.ready:not(.perched) .sp-land { background-image: url(/img/parrot/land-1x.webp); background-image: image-set(url(/img/parrot/land-1x.webp) 1x, url(/img/parrot/land-2x.webp) 2x); }
         .in .sp-idle { background-image: url(/img/parrot/idle-1x.webp); background-image: image-set(url(/img/parrot/idle-1x.webp) 1x, url(/img/parrot/idle-2x.webp) 2x); }
         .in .sp-sad { background-image: url(/img/parrot/sad-1x.webp); background-image: image-set(url(/img/parrot/sad-1x.webp) 1x, url(/img/parrot/sad-2x.webp) 2x); }
         .in .sp-walk { background-image: url(/img/parrot/walk-1x.webp); background-image: image-set(url(/img/parrot/walk-1x.webp) 1x, url(/img/parrot/walk-2x.webp) 2x); }
@@ -948,6 +948,7 @@
            (manifest: cell at 0,-97 from the branch; sleep row +2). */
         .hero { overflow-x: clip; }
         .hero .feed-wrap { margin-top: 100px; }   /* headroom for the bird above the card */
+        .perch:not(.ready) .bird { visibility: hidden; }
         .perch { position: absolute; right: 14px; top: -48px; width: 182px; height: 82px; z-index: 3; pointer-events: none; }
         .perch > img { position: absolute; left: 0; top: 0; }
         .bird { position: absolute; left: 0; top: -97px; width: 168px; height: 152px; }
@@ -980,15 +981,15 @@
         @keyframes pk-walk { from { transform: translateX(-170px); } to { transform: translateX(calc(58% - 84px)); } }
 
         @media (prefers-reduced-motion: no-preference) {
-            .perch:not(.perched) .bird { animation: p-fly 3.2s cubic-bezier(.25, .8, .3, 1) .5s both; }
-            .perch:not(.perched) .sp-fly { opacity: 1; animation: s6 .5s steps(6) infinite, p-hide 0s 3.7s forwards; }
-            .perch:not(.perched) .sp-land { animation: p-show 0s 3.7s forwards, s5n .42s steps(5, jump-none) 3.7s forwards, p-hide 0s 4.12s forwards; }
-            .perch:not(.perched) .sp-sleep { opacity: 0; animation: p-show 0s 4.12s forwards, s4 2s steps(4) 4.12s infinite; }
-            .perch:not(.perched) .zz { animation: p-zz 2.6s 4.6s infinite; }
-            .perch:not(.perched) .zz + .zz { animation-delay: 5.5s; }
-            .perched .sp-sleep { animation: s4 2s steps(4) infinite; }
-            .perched .zz { animation: p-zz 2.6s .4s infinite; }
-            .perched .zz + .zz { animation-delay: 1.3s; }
+            .perch.ready:not(.perched) .bird { animation: p-fly 3.2s cubic-bezier(.25, .8, .3, 1) .5s both; }
+            .perch.ready:not(.perched) .sp-fly { opacity: 1; animation: s6 .5s steps(6) infinite, p-hide 0s 3.7s forwards; }
+            .perch.ready:not(.perched) .sp-land { animation: p-show 0s 3.7s forwards, s5n .42s steps(5, jump-none) 3.7s forwards, p-hide 0s 4.12s forwards; }
+            .perch.ready:not(.perched) .sp-sleep { opacity: 0; animation: p-show 0s 4.12s forwards, s4 2s steps(4) 4.12s infinite; }
+            .perch.ready:not(.perched) .zz { animation: p-zz 2.6s 4.6s infinite; }
+            .perch.ready:not(.perched) .zz + .zz { animation-delay: 5.5s; }
+            .ready.perched .sp-sleep { animation: s4 2s steps(4) infinite; }
+            .ready.perched .zz { animation: p-zz 2.6s .4s infinite; }
+            .ready.perched .zz + .zz { animation-delay: 1.3s; }
 
             .exit-bird.in .sp-idle { animation: s4 .67s steps(4) infinite; }
             .exit-bird.in .sp-sad { animation: s6 1s steps(6) infinite; }
@@ -1157,7 +1158,7 @@
                     <div class="feed" id="feed">
                         <div class="perch" id="perch">
                             <img src="/img/parrot/branch-1x.webp" srcset="/img/parrot/branch-1x.webp 1x, /img/parrot/branch-2x.webp 2x"
-                                width="182" height="82" alt="">
+                                width="182" height="82" alt="" fetchpriority="low" decoding="async">
                             <div class="bird" role="img" aria-label="Lock-In's parrot flies in, lands on its branch on the session card and falls asleep">
                                 <div class="bird-flip"><i class="sp sp-fly"></i><i class="sp sp-land"></i><i class="sp sp-sleep"></i></div>
                                 <span class="zz" aria-hidden="true">z</span><span class="zz" aria-hidden="true">z</span>
