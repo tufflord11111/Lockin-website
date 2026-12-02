@@ -151,13 +151,6 @@
         section { padding: var(--section-y) 0; border-top: 1px solid var(--rule); }
         section:first-of-type { border-top: 0; }
 
-        .page-label {
-            font-family: var(--font-hand);
-            font-size: 1.05rem;
-            color: var(--ink-soft);
-            margin: 0 0 6px;
-        }
-
         .lede { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 54ch; color: var(--ink); }
         .muted { color: var(--ink-soft); }
         .small { font-size: 0.86rem; }
@@ -299,8 +292,6 @@
         .denied-card.show { opacity: 1; transform: scale(1); }
         .denied-card small { display: block; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); margin-top: 3px; }
 
-        /* Sticky note taped to the feed card */
-        .feed-wrap { padding-bottom: 86px; }
 
         .note-taped {
             /* Below the card, not over it — it used to cover the ACCESS DENIED
@@ -856,6 +847,82 @@
             margin: 0; font-family: var(--font-hand); font-size: 1.1rem; line-height: 1.4;
             color: var(--ink);
         }
+        /* ── Flow (site-motion) ─────────────────────────────────
+           Rhythm without new colours: .band sections run full-bleed on a
+           wash of the card colour; the rest sit on the plain grid. */
+        .band { background: color-mix(in srgb, var(--paper-card) 55%, transparent); }
+
+        /* Quote band: always dark (it sits on a night photo), in both schemes. */
+        .quote-band {
+            position: relative; overflow: hidden; padding: 0; border-top: 0;
+            min-height: 440px; display: flex; align-items: center;
+            background: #1E2738; color: #EDF2FA;
+        }
+        .quote-photo { position: absolute; inset: 0; background: #1E2738; }
+        .quote { position: relative; margin-block: 96px; }
+        .quote blockquote { margin: 0; }
+        .quote blockquote p {
+            margin: 0; font-family: var(--font-hand); line-height: 1.15;
+            font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-width: 16em; transform: rotate(-1.5deg);
+        }
+        .quote figcaption { margin-top: 16px; font-family: var(--font-hand); font-size: 1.4rem; color: var(--yellow); }
+
+        /* Night: notes left, laptop right */
+        .night-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+        @media (max-width: 899px) { .night-grid { grid-template-columns: 1fr; gap: 48px; } }
+        .night-text .notes { display: flex; flex-wrap: wrap; gap: 26px 20px; }
+        .night-text .note { flex: 1 1 180px; }
+        .onpage { margin: 32px 0 0; font-family: var(--font-hand); font-size: 1.25rem; color: var(--ink-soft); }
+        .onpage b { font-weight: 400; color: #2B3A55; background: var(--yellow); padding: 0 5px; font-variant-numeric: tabular-nums; }
+
+        .laptop { width: 100%; max-width: 470px; margin-inline: auto; }
+        .laptop-screen { background: #2B3A55; border: var(--border) solid var(--ink); border-radius: 16px 16px 6px 6px; padding: 12px; }
+        .laptop-inner {
+            background: #1E2738; color: #EDF2FA; border-radius: 6px; padding: 18px; min-height: 250px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .lt-bar { display: flex; justify-content: space-between; gap: 12px; font-size: .82rem; color: #A9BEDC; }
+        .lt-bar b { color: var(--yellow); }
+        .lt-note { background: #26324A; border-radius: 6px; padding: 10px 12px; font-size: .88rem; }
+        .lt-foot { margin-top: auto; font-family: var(--font-hand); font-size: 1.12rem; color: #A9BEDC; }
+        .laptop-base { height: 14px; width: 112%; margin-left: -6%; background: var(--ink-soft); border-radius: 0 0 14px 14px; }
+        .founder { --rot: 1deg; max-width: 400px; margin: 40px auto 0; }
+
+        /* How: steps left, one card right (pinned in step 3) */
+        .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin-top: 36px; align-items: start; }
+        @media (max-width: 899px) { .how-grid { grid-template-columns: 1fr; gap: 28px; } }
+        .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+        .how-step { padding: 20px 22px; border: var(--border) solid var(--rule); border-radius: var(--radius); }
+        .how-step h3 { margin-bottom: 8px; }
+        .how-step p { margin: 0; }
+        .how-stick { position: sticky; top: 96px; }
+        @media (max-width: 899px) { .how-stick { position: static; } }
+        .how-card { min-height: 250px; }
+        .how-pane { display: none; }
+        .how-card[data-state="1"] [data-pane="1"], .how-card[data-state="2"] [data-pane="2"],
+        .how-card[data-state="3"] [data-pane="3"] { display: block; }
+        .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .pill {
+            position: relative; overflow: hidden; padding: 12px 18px; font-weight: 800; font-size: 1.1rem;
+            border: var(--border) solid var(--rule); border-radius: var(--radius);
+        }
+        .pill-hold { border-color: var(--ink); }
+        .pill-hold i { position: absolute; inset: 0; background: var(--yellow); opacity: .45; transform: scaleX(0); transform-origin: left center; }
+        .pill-hold b { position: relative; }
+        .how-hint { margin: 16px 0 0; font-family: var(--font-hand); font-size: 1.15rem; color: var(--ink-soft); }
+        .how-rows { margin-top: 10px; }
+        .tab-wall { border: var(--border) solid var(--ink); border-radius: var(--radius); overflow: hidden; margin-top: 10px; }
+        .tab-bar { background: var(--ink); color: var(--paper); padding: 6px 12px; font-size: .82rem; font-weight: 700; }
+        .wall { padding: 44px 12px; text-align: center; font-weight: 900; letter-spacing: .12em; font-size: .85rem; text-transform: uppercase; }
+
+        /* Who it's for + the comparison */
+        .cmp-title { margin-top: 60px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-variation-settings: "wdth" 112; }
+        .cmp-more { margin-top: 14px; border-bottom: 0; }
+        .cmp-more > summary { padding: 12px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Get it */
+        #download .lede { margin: 16px auto 0; }
+        #download .hero-buttons { justify-content: center; }
     </style>
 </head>
 
@@ -886,7 +953,6 @@
                     <div class="get" style="margin-top:26px">
                         <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
                         <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
-                        <p class="small muted">Windows may show a SmartScreen prompt for the installer: click <b>More info</b> → <b>Run anyway</b>.</p>
                     </div>
                     <div class="hero-buttons">
                         <a class="btn" href="#how">See how it works</a>
@@ -944,8 +1010,6 @@
                         <p class="add-hint" id="addHint" role="status" aria-live="polite"></p>
                     </form>
 
-                    <div class="note-taped">restarted my laptop to get past my blocker. still on YouTube.<br>— me, 2am
-                    </div>
                 </div>
             </div>
         </section>
@@ -955,10 +1019,33 @@
             <div class="ticker-track" id="ticker"></div>
         </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- ── Quote band ──────────────────────────────────────────────────────── -->
+        <section class="quote-band" id="quote" aria-label="A note from 2am">
+            <div class="quote-photo" aria-hidden="true"></div>
+            <figure class="wrap quote reveal">
+                <blockquote><p>restarted my laptop to get past my blocker. still on YouTube.</p></blockquote>
+                <figcaption>— me, 2am</figcaption>
+            </figure>
+        </section>
+
+        <!-- ── Your night ──────────────────────────────────────────────────────── -->
         <!-- ── p. 01 ───────────────────────────────────────────────────────── -->
         <section id="night">
-            <div class="wrap reveal">
-                <p class="page-label">p. 01</p>
+            <div class="wrap night-grid">
+                <div class="night-text reveal">
                 <h2>Does your night look like this?</h2>
                 <div class="notes">
                     <div class="note note-y">
@@ -1000,52 +1087,92 @@
                         finals in 3 weeks. 6 hours of YouTube yesterday.
                     </div>
                 </div>
+                <p class="onpage" id="onPage" hidden>you've been on this page <b data-onpage>0:00</b>. that's <b data-onpage>0:00</b> you didn't give to Discord.</p>
+                </div>
+
+                <div class="night-visual reveal">
+                    <div class="laptop" role="img"
+                        aria-label="A laptop at 2:07 am: chemistry notes open on page 1 of 9 while Discord, YouTube and Steam notifications pile up.">
+                        <div class="laptop-screen" aria-hidden="true">
+                            <div class="laptop-inner">
+                                <div class="lt-bar"><span>chemistry notes.docx</span><b>2:07 am</b></div>
+                                <div class="lt-note"><b>Discord</b> · 14 new messages in #general</div>
+                                <div class="lt-note"><b>YouTube</b> · Up next in 5… 4…</div>
+                                <div class="lt-note"><b>Steam</b> · Your friend is now playing</div>
+                                <div class="lt-foot">mole calculations, page 1 of 9…</div>
+                            </div>
+                        </div>
+                        <div class="laptop-base" aria-hidden="true"></div>
+                    </div>
+                    <div class="note note-y founder">
+                        <span class="pin" aria-hidden="true">
+                            <svg width="60" height="18" viewBox="0 0 84 22">
+                                <path d="M2 3 L82 1 L83 19 L1 21 Z" fill="#BFE8D2" fill-opacity="0.95" stroke="#fff"
+                                    stroke-opacity="0.6" />
+                            </svg>
+                        </span>
+                        I built this because I'm someone who loses whole evenings to the same four apps. I tried every blocker; I always found the pause button. This is the version without one. If it helps you finish something, that's the whole point.
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- ── p. 02 ───────────────────────────────────────────────────────── -->
-        <section id="how">
+        <!-- ── How it works ────────────────────────────────────────────────────── -->
+        <section id="how" class="band">
             <div class="wrap reveal">
-                <p class="page-label">p. 02</p>
                 <h2>What happens when you press Start</h2>
-                <div class="steps">
-                    <div>
-                        <div class="step-n">1</div>
-                        <h3>Pick a session.</h3>
-                        <p class="small">25, 45, 60 or 90 minutes. Anything 45 and over needs a two-second hold, so you
-                            never start a long one by accident.</p>
-                        <div class="shot"><img src="shot-session.webp" width="416" height="470" loading="lazy" decoding="async"
-                                alt="The Lock-In session card with 25, 45, 60 and 90 minute presets."></div>
-                    </div>
-                    <div>
-                        <div class="step-n">2</div>
-                        <h3>Everything on your list dies every two seconds.</h3>
-                        <p class="small">Close Lock-In and open it again and the session is still running — it picks up
-                            where it left off and keeps going until the time you set.</p>
-                        <div class="shot"><img src="shot-blocks.webp" width="680" height="510" loading="lazy" decoding="async"
-                                alt="The blocked apps list in Lock-In, showing blocked executables."></div>
-                    </div>
-                    <div>
-                        <div class="step-n">3</div>
-                        <h3>Your browser tabs hit a wall.</h3>
-                        <p class="small">Web Guard, the extension for Chrome, Edge and Brave, redirects blocked sites to
-                            a dead end for as long as the session lasts. Browsers without it get a 10 second warning,
-                            then close.</p>
-                        <div class="shot"><img src="shot-sites.webp" width="470" height="310" loading="lazy" decoding="async"
-                                alt="The blocked websites list in Lock-In."></div>
+                <div class="how-grid">
+                    <ol class="how-steps">
+                        <li class="how-step" data-step="1">
+                            <div class="step-n">1</div>
+                            <h3>Pick a session.</h3>
+                            <p class="small">25, 45, 60 or 90 minutes. Anything 45 and over needs a two-second hold, so you
+                                never start a long one by accident.</p>
+                        </li>
+                        <li class="how-step" data-step="2">
+                            <div class="step-n">2</div>
+                            <h3>Everything on your list dies every two seconds.</h3>
+                            <p class="small">Close Lock-In and open it again and the session is still running — it picks up
+                                where it left off and keeps going until the time you set.</p>
+                        </li>
+                        <li class="how-step" data-step="3">
+                            <div class="step-n">3</div>
+                            <h3>Your browser tabs hit a wall.</h3>
+                            <p class="small">Web Guard, the extension for Chrome, Edge and Brave, redirects blocked sites to
+                                a dead end for as long as the session lasts. Browsers without it get a 10 second warning,
+                                then close.</p>
+                        </li>
+                    </ol>
+                    <div class="how-stick">
+                        <div class="feed how-card" id="howCard" data-state="1" aria-hidden="true">
+                            <div class="how-pane" data-pane="1">
+                                <p class="feed-eyebrow">pick a session</p>
+                                <div class="pills"><span class="pill">25</span><span class="pill pill-hold"><i></i><b>45</b></span><span class="pill">60</span><span class="pill">90</span></div>
+                                <p class="how-hint">45 and over: hold for two seconds</p>
+                            </div>
+                            <div class="how-pane" data-pane="2">
+                                <p class="feed-eyebrow">every two seconds</p>
+                                <ul class="feed-list how-rows">
+                                    <li class="row"><span class="dot"></span><span class="name">Discord.exe</span><span class="state">on your list</span></li>
+                                    <li class="row"><span class="dot"></span><span class="name">Steam.exe</span><span class="state">on your list</span></li>
+                                    <li class="row"><span class="dot"></span><span class="name">LeagueClient.exe</span><span class="state">on your list</span></li>
+                                </ul>
+                            </div>
+                            <div class="how-pane" data-pane="3">
+                                <p class="feed-eyebrow">a tab you opened anyway</p>
+                                <div class="tab-wall"><div class="tab-bar">youtube.com</div><div class="wall">blocked for this session</div></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <p class="small muted" style="margin-top:22px">Site blocking needs a connection; app blocking works
                     offline.</p>
-                <p class="small" style="margin-top:14px">A parrot companion walks along the bottom of your screen and
-                    naps on its branch while you focus. On by default; turn it off in settings or from the tray.</p>
             </div>
         </section>
 
-        <!-- ── p. 03 ───────────────────────────────────────────────────────── -->
+        <!-- ── The way out ─────────────────────────────────────────────────────── -->
         <section id="exit">
             <div class="wrap reveal">
-                <p class="page-label">p. 03</p>
                 <h2>Yes, there's a way out.<br>It costs you the session.</h2>
                 <p class="lede" style="margin-top:18px">Hold Bail out for two seconds. That starts a five-minute fuse —
                     it doesn't stop anything. Your apps keep dying for those five minutes. When the fuse runs out the
@@ -1067,13 +1194,14 @@
             </div>
         </section>
 
-        <!-- ── p. 04 ───────────────────────────────────────────────────────── -->
-        <section id="pack">
+        <!-- ── The Pack + the parrot ───────────────────────────────────────────── -->
+        <section id="pack" class="band">
             <div class="wrap reveal">
-                <p class="page-label">p. 04</p>
                 <h2>The Pack</h2>
                 <p class="lede" style="margin-top:16px">Add a friend by handle and you'll see when they're in a session
                     and how long their streak is. They see yours.</p>
+                <p style="max-width:54ch">A parrot companion walks along the bottom of your screen and
+                    naps on its branch while you focus. On by default; turn it off in settings or from the tray.</p>
                 <div style="display:flex;gap:30px;align-items:flex-start;flex-wrap:wrap;margin-top:28px">
                     <div class="note note-m" style="max-width:300px">add a friend by handle. that's the whole feature.
                     </div>
@@ -1092,10 +1220,9 @@
             </div>
         </section>
 
-        <!-- ── p. 05 ───────────────────────────────────────────────────────── -->
+        <!-- ── Looks ───────────────────────────────────────────────────────────── -->
         <section id="looks">
             <div class="wrap reveal">
-                <p class="page-label">p. 05</p>
                 <h2>Four looks</h2>
                 <div class="looks">
                     <div>
@@ -1123,10 +1250,9 @@
             </div>
         </section>
 
-        <!-- ── p. 06 ──────────────────────────────────────────────── -->
-        <section id="study">
+        <!-- ── Study ───────────────────────────────────────────────────────────── -->
+        <section id="study" class="band">
             <div class="wrap reveal">
-                <p class="page-label">p. 06</p>
                 <h2>What are you studying tonight?</h2>
                 <div class="shelf-box">
                     <p class="shelf-scribble">exam in 3 wks!!</p>
@@ -1297,12 +1423,11 @@
             </div>
         </section>
 
-        <!-- ── p. 07 ───────────────────────────────────────────────────────── -->
-        <section id="fit">
+        <!-- ── Who it's for + the honest comparison ────────────────────────────── -->
+        <section id="compare">
             <div class="wrap reveal">
-                <p class="page-label">p. 07</p>
                 <h2>What it isn't</h2>
-                <div class="fit">
+                <div class="fit" id="fit">
                     <div class="note note-m">
                         <h3>For you if…</h3>
                         <ul>
@@ -1320,16 +1445,43 @@
                         </ul>
                     </div>
                 </div>
-            </div>
-        </section>
-
-
-        <!-- ── p. 08 ───────────────────────────────────────── -->
-        <section id="compare">
-            <div class="wrap reveal">
-                <p class="page-label">p. 08</p>
-                <h2>Lock-In, Freedom, Cold Turkey — honestly</h2>
+                <h3 class="cmp-title">Lock-In, Freedom, Cold Turkey — honestly</h3>
                 <div class="cmp-wrap">
+                    <table class="cmp cmp-short">
+                        <caption class="sr-only">Lock-In, Freedom and Cold Turkey on price, ending a session early and platforms. The full table with sources follows.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="sr-only">Feature</span></th>
+                                <th scope="col">Lock-In</th>
+                                <th scope="col">Freedom</th>
+                                <th scope="col">Cold Turkey</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Price</th>
+                            <td data-label="Price">Free.</td>
+                            <td data-label="Price">Free tier, $0 — “Give it a try.” Premium is $3.33/month billed yearly; $8.99/month monthly; $99.50 “for life”.<a class="src" href="https://freedom.to/pricing" rel="noopener nofollow" target="_blank">freedom.to/pricing</a></td>
+                            <td data-label="Price">Blocker Free. Blocker Pro is “Pay once, own forever” — shown to us as ₫890,000. Cold Turkey prices through Paddle in local currency, so the figure you see depends on where you are.<a class="src" href="https://getcoldturkey.com/pricing/" rel="noopener nofollow" target="_blank">getcoldturkey.com/pricing</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ending a session early</th>
+                            <td data-label="Ending a session early">In the app, only by Bail out — a 5-minute fuse that voids the session. Free.</td>
+                            <td data-label="Ending a session early">Free accounts are “limited to Start Now sessions only” and do not include Locked Mode. Locked Mode is Premium and “prevents quitting a session so you stay focused”; with it on you wait the session out, use a one-time emergency override that resets every 7 days, or End Session within the first minute.<a class="src" href="https://support.freedom.to/en/articles/13764747-what-s-included-in-free-and-premium-plans" rel="noopener nofollow" target="_blank">support.freedom.to — plans</a><a class="src" href="https://support.freedom.to/en/articles/1802927-locked-mode" rel="noopener nofollow" target="_blank">support.freedom.to — Locked Mode</a><a class="src" href="https://support.freedom.to/en/articles/4582053-ending-a-block-session" rel="noopener nofollow" target="_blank">support.freedom.to — ending a session</a></td>
+                            <td data-label="Ending a session early">A timer lock “will disable the toggle above so you can’t disable the block once started.” Unlocking early with a password is Pro only: “In the pro version, a password can be used to lock the block.”<a class="src" href="https://getcoldturkey.com/support/user-guide/" rel="noopener nofollow" target="_blank">getcoldturkey.com user guide</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Platforms</th>
+                            <td data-label="Platforms">Windows only, for now.</td>
+                            <td data-label="Platforms">MacOS, Windows, iOS, Android, Chromebook and Linux.<a class="src" href="https://freedom.to/" rel="noopener nofollow" target="_blank">freedom.to</a></td>
+                            <td data-label="Platforms">Windows 7–11 and macOS. “Linux, ChromeOS, Android, iOS or other operating systems are not supported.”<a class="src" href="https://getcoldturkey.com/pricing/" rel="noopener nofollow" target="_blank">getcoldturkey.com/pricing</a></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <details class="cmp-more">
+                    <summary>See the full table and sources</summary>
+                    <div class="cmp-wrap">
                     <table class="cmp">
                         <caption>Every Freedom and Cold Turkey fact here was read off their own site on
                             23 Oct 2026, and each one links to where it came from. A dash means we could not
@@ -1381,49 +1533,16 @@
                         </tr>
                         </tbody>
                     </table>
-                </div>
+                    </div>
+                </details>
                 <p class="muted cmp-after">Freedom and Cold Turkey are good tools. If you need Mac or every
                     browser, use them.</p>
             </div>
         </section>
-        <!-- ── p. 09 ──────────────────────────────────────────────────────────── -->
-        <section id="install">
-            <div class="wrap reveal">
-                <p class="page-label">p. 09</p>
-                <h2>The install, honestly</h2>
-                <p class="lede" style="margin-top:16px">Get it from the Microsoft Store: it installs like any Store app,
-                    with no "Windows protected your PC" prompt.</p>
-                <!--SMARTSCREEN-->
-                <div class="get" style="margin-top:22px">
-                    <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
-                    <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
-                    <p class="small muted">The installer isn't code-signed, so Windows may say "Windows protected your PC". Click <b>More info</b> → <b>Run anyway</b>.</p>
-                    <p class="small muted">Pick one: the Microsoft Store version and the installer version are separate apps. Your account, streak and Pack sync either way.</p>
-                </div>
-                <div class="hero-buttons">
-                    <a class="btn"
-                        href="https://chromewebstore.google.com/detail/pcmcaccnegefcjhdabjjfhaakjfeocea" rel="noopener">Get
-                        the Chrome extension</a>
-                </div>
-                <p class="small muted">No admin rights needed: it installs for your Windows account only.</p>
-            </div>
-        </section>
 
-        <!-- ── p. 10 ───────────────────────────────────────────────────────── -->
-        <section id="who">
+        <!-- ── FAQ ─────────────────────────────────────────────────────────────── -->
+        <section id="faq" class="band">
             <div class="wrap reveal">
-                <p class="page-label">p. 10</p>
-                <h2>Why this exists</h2>
-                <p class="lede" style="margin-top:16px">I built this because I'm someone who loses whole evenings to the
-                    same four apps. I tried every blocker; I always found the pause button. This is the version without
-                    one. If it helps you finish something, that's the whole point.</p>
-            </div>
-        </section>
-
-        <!-- ── FAQ ─────────────────────────────────────────────────────────── -->
-        <section id="faq">
-            <div class="wrap reveal">
-                <p class="page-label">p. 11</p>
                 <h2>Questions</h2>
                 <div class="faq">
                     <details>
@@ -1494,7 +1613,6 @@
             </div>
         </section>
 
-        <!-- ── Download ────────────────────────────────────────────────────── -->
         <!-- ── Quiz ────────────────────────────────────────── -->
         <section id="quiz">
             <div class="wrap reveal">
@@ -1549,10 +1667,9 @@
                         <p id="quizBlock"></p>
                         <p><span class="quiz-math" id="quizMath" hidden></span></p>
                         <div class="quiz-actions">
-                            <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
+                            <a class="btn btn-primary" href="#download">Set this up →</a>
                             <button type="button" class="btn" id="quizRetake">Retake</button>
                         </div>
-                        <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
                     </div>
                 </div>
                 <p class="muted quiz-note">Your three answers are saved anonymously — no name, no email, no
@@ -1560,15 +1677,24 @@
             </div>
         </section>
 
-        <section id="download">
-            <div class="wrap cta reveal">
+        <!-- ── Get it ──────────────────────────────────────────────────────────── -->
+        <section id="download" class="band">
+            <div class="wrap cta reveal" id="install">
                 <h2>Free. Windows 10/11.</h2>
+                <p class="lede">Get it from the Microsoft Store: it installs like any Store app,
+                    with no "Windows protected your PC" prompt.</p>
                 <div class="get">
                     <a class="store-badge" href="https://apps.microsoft.com/detail/9NLTDHKLPJ97" rel="noopener"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" height="72" alt="Download from the Microsoft Store"></a>
                     <p class="alt-dl small"><a href="https://github.com/tufflord11111/lock-in/releases/latest/download/Lock-In_1.3.1_x64-setup.exe">Can't use the Microsoft Store? Download the installer (.exe)</a> · v1.3.1, 12.1&nbsp;MB</p>
-                    <p class="small muted">Windows may show a SmartScreen prompt for the installer: click <b>More info</b> → <b>Run anyway</b>.</p>
+                    <p class="small muted">The installer isn't code-signed, so Windows may say "Windows protected your PC". Click <b>More info</b> → <b>Run anyway</b>.</p>
                     <p class="small muted">Pick one: the Microsoft Store version and the installer version are separate apps. Your account, streak and Pack sync either way.</p>
                 </div>
+                <div class="hero-buttons">
+                    <a class="btn"
+                        href="https://chromewebstore.google.com/detail/pcmcaccnegefcjhdabjjfhaakjfeocea" rel="noopener">Get
+                        the Chrome extension</a>
+                </div>
+                <p class="small muted">No admin rights needed: it installs for your Windows account only.</p>
             </div>
         </section>
     </main>
