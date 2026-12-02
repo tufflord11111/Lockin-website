@@ -15,6 +15,28 @@
     var start = function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* ── In view ──────────────────────────────────────────
+       One observer adds .in once; sprite rows below the hero only
+       load when their element gets it. */
+    var io = window.IntersectionObserver && new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('[data-in]').forEach(function (el) {
+        if (io) io.observe(el); else el.classList.add('in');
+    });
+
+    /* ── Hero parrot ──────────────────────────────────────
+       Flies in once per visit; later page loads find it asleep. */
+    var perch = document.getElementById('perch');
+    if (perch) {
+        try {
+            if (sessionStorage.getItem('lockin.perched')) perch.classList.add('perched');
+            else sessionStorage.setItem('lockin.perched', '1');
+        } catch (e) { /* no storage: it just flies in again */ }
+    }
+
     /* ── Ticker content ───────────────────────────────────────────── */
     var TICK = [
         ['Discord.exe', 'killed'], ['youtube.com', 'denied'], ['Steam.exe', 'killed'],

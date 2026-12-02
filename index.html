@@ -886,6 +886,7 @@
         .lt-note { background: #26324A; border-radius: 6px; padding: 10px 12px; font-size: .88rem; }
         .lt-foot { margin-top: auto; font-family: var(--font-hand); font-size: 1.12rem; color: #A9BEDC; }
         .laptop-base { height: 14px; width: 112%; margin-left: -6%; background: var(--ink-soft); border-radius: 0 0 14px 14px; }
+        @media (max-width: 560px) { .laptop-base { width: 104%; margin-left: -2%; } }
         .founder { --rot: 1deg; max-width: 400px; margin: 40px auto 0; }
 
         /* How: steps left, one card right (pinned in step 3) */
@@ -923,6 +924,81 @@
         /* Get it */
         #download .lede { margin: 16px auto 0; }
         #download .hero-buttons { justify-content: center; }
+
+        /* ── Parrot sprites (site-motion) ─────────────────────────────
+           The app's own sprite rows (168 × 152 cells at 1x), stepped with
+           background-position at the manifest fps. The sprites face right;
+           on the branch and in flight to the left they are mirrored. Only
+           the hero's rows load up front; the rest wait for .in. */
+        .sp { position: absolute; left: 0; top: 0; width: 168px; height: 152px; background: no-repeat 0 0 / auto 152px; }
+        @keyframes s4 { to { background-position: -672px 0; } }
+        @keyframes s5n { to { background-position: -672px 0; } }
+        @keyframes s6 { to { background-position: -1008px 0; } }
+        @keyframes s8 { to { background-position: -1344px 0; } }
+        @keyframes p-show { to { opacity: 1; } }
+        @keyframes p-hide { to { opacity: 0; } }
+        .perch .sp-sleep { background-image: url(/img/parrot/sleep-1x.webp); background-image: image-set(url(/img/parrot/sleep-1x.webp) 1x, url(/img/parrot/sleep-2x.webp) 2x); }
+        .perch:not(.perched) .sp-fly { background-image: url(/img/parrot/fly-1x.webp); background-image: image-set(url(/img/parrot/fly-1x.webp) 1x, url(/img/parrot/fly-2x.webp) 2x); }
+        .perch:not(.perched) .sp-land { background-image: url(/img/parrot/land-1x.webp); background-image: image-set(url(/img/parrot/land-1x.webp) 1x, url(/img/parrot/land-2x.webp) 2x); }
+        .in .sp-idle { background-image: url(/img/parrot/idle-1x.webp); background-image: image-set(url(/img/parrot/idle-1x.webp) 1x, url(/img/parrot/idle-2x.webp) 2x); }
+        .in .sp-sad { background-image: url(/img/parrot/sad-1x.webp); background-image: image-set(url(/img/parrot/sad-1x.webp) 1x, url(/img/parrot/sad-2x.webp) 2x); }
+        .in .sp-walk { background-image: url(/img/parrot/walk-1x.webp); background-image: image-set(url(/img/parrot/walk-1x.webp) 1x, url(/img/parrot/walk-2x.webp) 2x); }
+
+        /* Hero: the branch sits on the top-right of the session card
+           (manifest: cell at 0,-97 from the branch; sleep row +2). */
+        .hero { overflow-x: clip; }
+        .hero .feed-wrap { margin-top: 100px; }   /* headroom for the bird above the card */
+        .perch { position: absolute; right: 14px; top: -48px; width: 182px; height: 82px; z-index: 3; pointer-events: none; }
+        .perch > img { position: absolute; left: 0; top: 0; }
+        .bird { position: absolute; left: 0; top: -97px; width: 168px; height: 152px; }
+        .bird-flip { position: absolute; inset: 0; transform: scaleX(-1); }
+        .perch .sp-fly, .perch .sp-land { opacity: 0; }
+        .perch .sp-sleep { top: 2px; }
+        .zz { position: absolute; left: 4px; top: 6px; font: 22px/1 'Patrick Hand', cursive; color: var(--ink-soft); opacity: 0; }
+        .zz + .zz { left: -10px; top: -8px; font-size: 16px; }
+        @keyframes p-fly {
+            0% { transform: translate(65vw, -300px) rotate(-10deg); }
+            55% { transform: translate(16vw, -70px) rotate(-4deg); }
+            88% { transform: translate(0, -12px); }
+            100% { transform: none; }
+        }
+        @keyframes p-zz { 0% { opacity: 0; transform: none; } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+
+        /* Way out: idle on the bail card, sad while the fuse burns. */
+        .timeline-wrap { position: relative; }
+        .exit-bird { position: absolute; right: 6px; top: -128px; width: 168px; height: 152px; transform: scaleX(-1) scale(.85); transform-origin: bottom center; pointer-events: none; }
+        .exit-bird .sp-sad { top: -17px; opacity: 0; }
+        .exit-bird.sad .sp-sad { opacity: 1; }
+        .exit-bird.sad .sp-idle { opacity: 0; }
+        @media (max-width: 899px) { .exit-bird { position: relative; right: auto; top: auto; margin: 0 0 -28px auto; } }
+
+        /* Pack: walks in along the bottom edge once, then stands. */
+        #pack { position: relative; padding-bottom: calc(var(--section-y) + 120px); }
+        .pk-walk { position: absolute; left: 0; right: 0; bottom: 0; height: 152px; overflow: hidden; pointer-events: none; }
+        .pk-mover { position: absolute; inset: 0; transform: translateX(calc(58% - 84px)); }
+        .pk-walk .sp-walk { opacity: 0; }
+        @keyframes pk-walk { from { transform: translateX(-170px); } to { transform: translateX(calc(58% - 84px)); } }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .perch:not(.perched) .bird { animation: p-fly 3.2s cubic-bezier(.25, .8, .3, 1) .5s both; }
+            .perch:not(.perched) .sp-fly { opacity: 1; animation: s6 .5s steps(6) infinite, p-hide 0s 3.7s forwards; }
+            .perch:not(.perched) .sp-land { animation: p-show 0s 3.7s forwards, s5n .42s steps(5, jump-none) 3.7s forwards, p-hide 0s 4.12s forwards; }
+            .perch:not(.perched) .sp-sleep { opacity: 0; animation: p-show 0s 4.12s forwards, s4 2s steps(4) 4.12s infinite; }
+            .perch:not(.perched) .zz { animation: p-zz 2.6s 4.6s infinite; }
+            .perch:not(.perched) .zz + .zz { animation-delay: 5.5s; }
+            .perched .sp-sleep { animation: s4 2s steps(4) infinite; }
+            .perched .zz { animation: p-zz 2.6s .4s infinite; }
+            .perched .zz + .zz { animation-delay: 1.3s; }
+
+            .exit-bird.in .sp-idle { animation: s4 .67s steps(4) infinite; }
+            .exit-bird.in .sp-sad { animation: s6 1s steps(6) infinite; }
+
+            .pk-mover { transform: translateX(-170px); }
+            .pk-walk.in .pk-mover { animation: pk-walk 6s linear forwards; }
+            .pk-walk .sp-idle { opacity: 0; }
+            .pk-walk.in .sp-walk { opacity: 1; animation: s8 1.07s steps(8) infinite, p-hide 0s 6s forwards; }
+            .pk-walk.in .sp-idle { animation: p-show 0s 6s forwards, s4 .67s steps(4) 6s infinite; }
+        }
     </style>
 </head>
 
@@ -962,6 +1038,14 @@
 
                 <div class="feed-wrap">
                     <div class="feed" id="feed">
+                        <div class="perch" id="perch">
+                            <img src="/img/parrot/branch-1x.webp" srcset="/img/parrot/branch-1x.webp 1x, /img/parrot/branch-2x.webp 2x"
+                                width="182" height="82" alt="">
+                            <div class="bird" role="img" aria-label="Lock-In's parrot flies in, lands on its branch on the session card and falls asleep">
+                                <div class="bird-flip"><i class="sp sp-fly"></i><i class="sp sp-land"></i><i class="sp sp-sleep"></i></div>
+                                <span class="zz" aria-hidden="true">z</span><span class="zz" aria-hidden="true">z</span>
+                            </div>
+                        </div>
                         <div class="tape" aria-hidden="true">
                             <svg width="84" height="22" viewBox="0 0 84 22">
                                 <defs>
@@ -1181,6 +1265,7 @@
                     come back.</p>
 
                 <div class="timeline-wrap">
+                    <div class="exit-bird" id="exitBird" data-in aria-hidden="true"><i class="sp sp-idle"></i><i class="sp sp-sad"></i></div>
                     <div class="fuse" aria-hidden="true"><i></i></div>
                     <div class="timeline">
                     <div class="tl"><b>0:00</b><span>hold Bail out for 2 seconds</span></div>
@@ -1217,6 +1302,9 @@
                     <p class="noted" id="payNoted" hidden>Noted. Nothing’s charged and nothing’s built —
                         this just tells me whether to build it.</p>
                 </div>
+            </div>
+            <div class="pk-walk" data-in aria-hidden="true">
+                <div class="pk-mover"><i class="sp sp-walk"></i><i class="sp sp-idle"></i></div>
             </div>
         </section>
 
