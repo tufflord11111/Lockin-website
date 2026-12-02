@@ -1101,6 +1101,21 @@
             .ink-ul path { stroke-dashoffset: 0 !important; }
             .quote-photo { transform: none; }
         }
+
+        /* ── Photos (site-motion) ─────────────────────────────────────── */
+        .quote-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block; }
+        /* Darkened so the light quote clears 4.5:1 even over the lamp. */
+        .quote-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 26, 38, .85), rgba(20, 26, 38, .75)); }   /* worst pixel: 5.1:1 for the yellow caption */
+        .polaroid {
+            position: absolute; right: max(16px, calc((100% - 1120px) / 2)); bottom: 64px; z-index: 1;
+            width: 264px; margin: 0; padding: 12px 12px 14px; background: #FFFFFF;
+            transform: rotate(3deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+        }
+        .polaroid .pin { position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-4deg); }
+        .polaroid img { display: block; width: 100%; height: auto; }
+        .polaroid figcaption { margin-top: 10px; text-align: center; font-family: var(--font-hand); font-size: 1.15rem; line-height: 1.2; color: #2B3A55; }
+        @media (max-width: 1099px) { .polaroid { position: relative; right: auto; bottom: auto; margin: 12px auto 0; } }
+        .credit { margin: 6px 0 0; }
     </style>
 </head>
 
@@ -1220,7 +1235,10 @@
 
         <!-- ── Quote band ──────────────────────────────────────────────────────── -->
         <section class="quote-band" id="quote" aria-label="A note from 2am" data-in>
-            <div class="quote-photo" aria-hidden="true"></div>
+            <div class="quote-photo"><img src="/img/night-desk-1920.webp"
+                    srcset="/img/night-desk-960.webp 960w, /img/night-desk-1920.webp 1920w" sizes="100vw"
+                    width="1920" height="1280" loading="lazy" decoding="async"
+                    alt="A laptop and a desk lamp on a wooden desk at night."></div>
             <figure class="wrap quote reveal">
                 <blockquote><p>restarted my laptop to get past my blocker. still on YouTube.</p></blockquote>
                 <figcaption>— me, 2am</figcaption>
@@ -1414,6 +1432,17 @@
                         this just tells me whether to build it.</p>
                 </div>
             </div>
+            <figure class="polaroid">
+                <span class="pin" aria-hidden="true">
+                        <svg width="60" height="18" viewBox="0 0 84 22">
+                            <path d="M2 3 L82 1 L83 19 L1 21 Z" fill="#CFE2FF" fill-opacity="0.9" stroke="#fff"
+                                stroke-opacity="0.6" />
+                        </svg>
+                    </span>
+                <img src="/img/parrot-real.webp" width="480" height="600" loading="lazy" decoding="async"
+                    alt="An African grey parrot perched on a branch, looking at the camera.">
+                <figcaption>the real one. ours lives on your screen.</figcaption>
+            </figure>
             <div class="pk-walk" data-in aria-hidden="true">
                 <div class="pk-mover"><i class="sp sp-walk"></i><i class="sp sp-idle"></i></div>
             </div>
@@ -1896,7 +1925,10 @@
     <a class="sticky-cta" id="stickyCta" href="#download">Get Lock-In free</a>
 
     <footer>
-        <div class="wrap">© 2026 Lock-In · Made in Singapore · <a href="/privacy">Privacy</a></div>
+        <div class="wrap">© 2026 Lock-In · Made in Singapore · <a href="/privacy">Privacy</a>
+            <p class="credit">Photos: <a href="https://unsplash.com/photos/laptop-and-lamp-on-a-wooden-desk-at-night-PaCrOFNNBz4" rel="noopener">Avtar Singh</a>
+                and <a href="https://unsplash.com/photos/a-close-up-of-a-bird-on-a-branch-jVn2apilM2I" rel="noopener">Kathrine Heigan</a>
+                on Unsplash.</p></div>
     </footer>
 
     <script src="site.js" defer></script>
