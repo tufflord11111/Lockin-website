@@ -1,7 +1,6 @@
 /* Lock-In home page script. Kept out of index.html so the Content-Security-
    Policy in vercel.json can be script-src 'self' with no inline hashes.
-   Loaded with defer after motion.js, so window.Motion is defined by the time
-   start() runs; the DOMContentLoaded guard below stays for safety. */
+   Vanilla only: motion is CSS, keyed off classes this file adds. */
 /* Apply the Google Fonts stylesheet that index.html loads as media="print"
    so it doesn't block rendering. */
 (function () {
@@ -22,8 +21,8 @@
         es.forEach(function (e) {
             if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
         });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('[data-in]').forEach(function (el) {
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-in], .reveal').forEach(function (el) {
         if (io) io.observe(el); else el.classList.add('in');
     });
 
@@ -290,38 +289,85 @@
         });
     }
 
-    /* Fuse — observe the wrapper, not the bar: the fill is a clipped
-       child of an overflow:hidden box and would never trip inView. */
-    var fuseWrap = document.querySelector('.timeline-wrap');
-    var fuseFill = fuseWrap && fuseWrap.querySelector('.fuse i');
-    var tlEnd = fuseWrap && fuseWrap.querySelector('.tl-end');
-    if (fuseWrap && fuseFill && tlEnd) {
-        var MF = window.Motion;
-        if (reduce || !MF || !MF.inView || !MF.animate) {
-            fuseFill.style.transform = 'scaleX(1)';
-        } else {
-            tlEnd.style.opacity = '0';
-            tlEnd.style.transform = 'scale(0.92)';
-            var lit = false;
-            MF.inView(fuseWrap, function () {
-                if (lit) return;
-                lit = true;
-                MF.animate(0, 1, {
-                    duration: 1.5, easing: 'linear',
-                    onUpdate: function (v) { fuseFill.style.transform = 'scaleX(' + v + ')'; },
-                    onComplete: function () {
-                        MF.animate(0, 1, {
-                            duration: 0.42, easing: [0.2, 1.5, 0.4, 1],
-                            onUpdate: function (v) {
-                                tlEnd.style.opacity = String(v);
-                                tlEnd.style.transform = 'scale(' + (0.92 + 0.08 * v) + ')';
-                            },
-                            onComplete: function () { tlEnd.style.opacity = ''; tlEnd.style.transform = ''; }
-                        });
-                    }
-                });
-            }, { amount: 0.3 });
-        }
+    /* ── Hold to bail out (demo) ──────────────────────────
+       Same rules as the app, 30x faster: hold two seconds, then a
+       five-minute fuse during which blocking carries on, then the
+       session counts as zero. Pointer, Space and Enter all hold. */
+    var bail = document.getElementById('bail');
+    if (bail) {
+        var bBtn = document.getElementById('bailBtn'), bFill = bBtn.querySelector('i');
+        var bReset = document.getElementById('bailReset'), bClock = document.getElementById('bailClock');
+        var bSay = document.getElementById('bailSay'), bLog = document.getElementById('bailLog');
+        var bWrap = bail.parentNode, bFuse = bWrap.querySelector('.fuse i');
+        var bBird = document.getElementById('exitBird'), bTl = bWrap.querySelectorAll('.tl');
+        var LOG = ['Discord.exe', 'youtube.com', 'Steam.exe', 'LeagueClient.exe'];
+        var held = 0, holdT = null, fuseT = null, burnt = 0;
+        var mmss = function (s) { return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60; };
+        var phase = function (p) {
+            bail.dataset.phase = p;
+            var n = ['idle', 'burning', 'done'].indexOf(p);
+            bTl.forEach(function (t, i) { t.classList.toggle('on', i === n); });
+            if (bBird) bBird.classList.toggle('sad', n > 0);
+        };
+        var burn = function () {
+            burnt += 3;   /* 3 s of fuse every 100 ms */
+            bFuse.style.transform = 'scaleX(' + burnt / 300 + ')';
+            bClock.textContent = 'fuse ' + mmss(burnt);
+            if (burnt % 30 === 0) {
+                var app = LOG[(burnt / 30) % LOG.length];
+                var li = document.createElement('li');
+                li.className = 'row killed';
+                li.innerHTML = '<span class="dot"></span><span class="name"></span><span class="state"></span>';
+                li.children[1].textContent = app;
+                li.children[2].textContent = /\.com$/.test(app) ? 'denied' : 'killed';
+                bLog.insertBefore(li, bLog.firstChild);
+                if (bLog.children.length > 3) bLog.removeChild(bLog.lastChild);
+            }
+            if (burnt >= 300) {
+                clearInterval(fuseT); fuseT = null;
+                phase('done');
+                bSay.textContent = 'session = 0 min \u00b7 streak reset';
+                bReset.hidden = false;
+                bReset.focus();
+            }
+        };
+        var hold = function () {
+            if (holdT || bail.dataset.phase !== 'idle') return;
+            holdT = setInterval(function () {
+                held += 5;
+                bFill.style.transform = 'scaleX(' + held / 100 + ')';
+                if (held < 100) return;
+                clearInterval(holdT); holdT = null;
+                phase('burning');
+                bSay.textContent = 'Fuse lit. Blocking continues.';
+                fuseT = setInterval(burn, 100);
+            }, 100);
+        };
+        var letGo = function () {
+            if (holdT) { clearInterval(holdT); holdT = null; }
+            if (bail.dataset.phase === 'idle') { held = 0; bFill.style.transform = 'scaleX(0)'; }
+        };
+        var isHoldKey = function (e) { return e.key === ' ' || e.key === 'Enter'; };
+        bBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); hold(); });
+        ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (ev) { bBtn.addEventListener(ev, letGo); });
+        bBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        bBtn.addEventListener('keydown', function (e) {
+            if (!isHoldKey(e)) return;
+            e.preventDefault();
+            if (!e.repeat) hold();
+        });
+        bBtn.addEventListener('keyup', function (e) { if (isHoldKey(e)) letGo(); });
+        bReset.addEventListener('click', function () {
+            held = burnt = 0;
+            bFill.style.transform = bFuse.style.transform = 'scaleX(0)';
+            bClock.textContent = 'fuse 0:00';
+            bSay.textContent = '';
+            bLog.textContent = '';
+            bReset.hidden = true;
+            phase('idle');
+            bBtn.focus();
+        });
+        phase('idle');
     }
 
     /* ── Sticky CTA ─────────────────────────────────────
@@ -391,27 +437,19 @@
         svg.appendChild(path);
         span.appendChild(svg);
 
+        var mark = document.createElement('span');
+        mark.className = 'hmark';
+        mark.setAttribute('aria-hidden', 'true');
+        mark.innerHTML = '<b>[</b><i>\u2022</i><b>]</b>';
+        h2.insertBefore(mark, span);
+        if (!h2.closest('.reveal')) h2.classList.add('in');
+
         var o = { span: span, svg: svg, path: path, drawn: false, section: h2.closest('section') || h2 };
         sizeInk(o);
         inks.push(o);
     });
 
-    if (reduce || !window.Motion || !window.Motion.inView) {
-        inks.forEach(function (o) { o.drawn = true; o.path.style.strokeDashoffset = '0'; });
-    } else {
-        inks.forEach(function (o) {
-            /* Watch the section, not the heading: the svg is a clipped
-               child and would not reliably trip the observer. */
-            window.Motion.inView(o.section, function () {
-                if (o.drawn) return;
-                o.drawn = true;
-                window.Motion.animate(o.len, 0, {
-                    duration: 0.72, delay: 0.14, easing: [0.4, 0.1, 0.25, 1],
-                    onUpdate: function (v) { o.path.style.strokeDashoffset = String(v); }
-                });
-            }, { amount: 0.12 });
-        });
-    }
+    /* Drawing is CSS: .in on the section's .reveal zeroes the dash. */
 
     var inkTimer;
     window.addEventListener('resize', function () {
@@ -492,16 +530,11 @@
             var panel = document.getElementById(b.getAttribute('aria-controls'));
             panel.hidden = false;
             if (moveFocus) b.focus();
-            /* The right page swings open on its gutter hinge. */
-            var MM = window.Motion;
-            if (!reduce && MM && MM.animate) {
-                /* Both inside 300ms, so the page has finished turning
-                   by the time the spine has finished moving. */
-                MM.animate(panel.querySelector('.pg.r'),
-                    { rotateY: [-62, 0], opacity: [0, 1] },
-                    { duration: 0.24, easing: [0.22, 0.61, 0.36, 1] });
-                MM.animate(panel.querySelector('.pg.l'), { opacity: [0.4, 1] }, { duration: 0.2 });
-            }
+            /* The right page swings open on its gutter hinge (CSS .turn);
+               the reflow restarts the animation on every pick. */
+            panel.classList.remove('turn');
+            void panel.offsetWidth;
+            panel.classList.add('turn');
         };
         books.forEach(function (b, i) {
             /* A button fires click for Enter and Space already. */
@@ -517,29 +550,81 @@
         });
     }
 
-    /* ── Section reveal — page turn ───────────────────────────────── */
-    var M = window.Motion;
-    var targets = document.querySelectorAll('.reveal');
-    if (reduce || !M || !M.inView || !M.animate) {
-        Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-in'); });
-        return;
+    /* ── You've been on this page ───────────────────────── */
+    var onPage = document.getElementById('onPage');
+    if (onPage) {
+        var t0 = Date.now(), onOut = onPage.querySelectorAll('[data-onpage]');
+        var onTick = function () {
+            var s = Math.floor((Date.now() - t0) / 1000);
+            var txt = Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60;
+            onOut.forEach(function (b) { b.textContent = txt; });
+        };
+        onPage.hidden = false;
+        onTick();
+        setInterval(onTick, 1000);
     }
 
-    M.inView(targets, function (entry) {
-        var el = entry.target;
-        /* Motion will not interpolate a transform string, so tween a
-           number and build the transform in onUpdate. */
-        M.animate(0, 1, {
-            duration: 0.62,
-            easing: [0.22, 0.61, 0.36, 1],
-            onUpdate: function (v) {
-                el.style.opacity = String(v);
-                el.style.transform =
-                    'perspective(1200px) rotateX(' + (6 * (1 - v)) + 'deg) translateY(' + (18 * (1 - v)) + 'px)';
-            },
-            onComplete: function () { el.style.transform = ''; el.classList.add('is-in'); }
+    /* ── How it works: steps drive one card ──────────────
+       Wide screens pin the card and show the step in the middle of
+       the viewport; narrow ones stack all three panes. */
+    var howCard = document.getElementById('howCard');
+    if (howCard) {
+        var panes = howCard.querySelectorAll('.how-pane');
+        var hSteps = document.querySelectorAll('.how-step');
+        var hRows = howCard.querySelectorAll('.how-rows .row');
+        var wide = window.matchMedia('(min-width: 900px)');
+        var hk = 0, hTimer = null, hNow = 1;
+        var hKill = function () {
+            if (hk >= hRows.length) {
+                hk = 0;
+                hRows.forEach(function (r) { setRow(r, null, 'on your list'); });
+                return;
+            }
+            setRow(hRows[hk++], 'killed', 'killed \u00b7 0.8 s');
+        };
+        var setHow = function (n) {
+            hNow = n;
+            howCard.dataset.state = n;
+            hSteps.forEach(function (s) { s.classList.toggle('on', Number(s.dataset.step) === n); });
+            panes.forEach(function (p) { p.classList.toggle('on', !wide.matches || Number(p.dataset.pane) === n); });
+            var rowsOn = panes[1].classList.contains('on');
+            if (reduce) {
+                hRows.forEach(function (r) { setRow(r, 'killed', 'killed \u00b7 0.8 s'); });
+            } else if (rowsOn && !hTimer) {
+                hKill(); hTimer = setInterval(hKill, 2000);
+            } else if (!rowsOn && hTimer) {
+                clearInterval(hTimer); hTimer = null;
+            }
+        };
+        if (window.IntersectionObserver) {
+            var hio = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) setHow(Number(e.target.dataset.step)); });
+            }, { rootMargin: '-45% 0px -45% 0px' });
+            hSteps.forEach(function (s) { hio.observe(s); });
+        }
+        if (wide.addEventListener) wide.addEventListener('change', function () { setHow(hNow); });
+        setHow(1);
+    }
+
+    /* ── Looks: the section takes the picked theme ───────── */
+    var looksSec = document.getElementById('looks');
+    if (looksSec) {
+        var lookBtns = looksSec.querySelectorAll('.look-pick');
+        var lookImgs = looksSec.querySelectorAll('.look-shot img');
+        lookBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var k = b.dataset.look;
+                looksSec.dataset.look = k;
+                lookBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+                lookImgs.forEach(function (im) {
+                    var on = im.dataset.look === k;
+                    im.classList.toggle('on', on);
+                    if (on) { im.removeAttribute('aria-hidden'); im.loading = 'eager'; }
+                    else im.setAttribute('aria-hidden', 'true');
+                });
+            });
         });
-    }, { amount: 0.15 });
+    }
     };
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

@@ -41,10 +41,10 @@
             href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,100..900&family=Patrick+Hand&display=swap">
     </noscript>
 
-    <!-- Without JS nothing adds .is-in, so the reveal would hide the page. -->
+    <!-- Without JS nothing adds .in, so the reveal would hide the page. -->
     <noscript>
         <style>
-            .reveal { opacity: 1 !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
         </style>
     </noscript>
 
@@ -454,9 +454,9 @@
         .cta .btn { margin-top: 18px; }
         footer { border-top: 1px solid var(--rule); padding: 30px 0 46px; font-size: 0.87rem; color: var(--ink-soft); }
 
-        /* ── Reveal (JS adds .reveal; motion.js animates) ───────────────────── */
-        .reveal { opacity: 0; }
-        .is-in { opacity: 1; }
+        /* ── Reveal (site.js adds .in once; rise 24px + fade) ───────────────── */
+        .reveal { opacity: 0; transform: translateY(24px); }
+        .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.22, .61, .36, 1); }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -999,6 +999,108 @@
             .pk-walk.in .sp-walk { opacity: 1; animation: s8 1.07s steps(8) infinite, p-hide 0s 6s forwards; }
             .pk-walk.in .sp-idle { animation: p-show 0s 6s forwards, s4 .67s steps(4) 6s infinite; }
         }
+
+        /* ── Interactions (site-motion) ───────────────────────────────── */
+        /* [•] beside each heading: the brackets snap shut when it arrives. */
+        .hmark { display: inline-flex; margin-right: .3em; font-size: .62em; font-weight: 800; vertical-align: top; margin-top: .32em; }
+        .hmark b { display: inline-block; }
+        .hmark i { font-style: normal; color: #D9372B; }
+        .in .ink-ul path { stroke-dashoffset: 0 !important; }
+
+        /* ACCESS DENIED lands like a stamp. */
+        @keyframes stamp { 0% { opacity: 0; transform: scale(2) rotate(-12deg); } 70% { opacity: 1; transform: scale(.95) rotate(-4deg); } 100% { opacity: 1; transform: rotate(-4deg); } }
+        @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(var(--rot, 0deg)); } }
+
+        .quote-photo { transform: scale(1.05); }
+        .quote-band.in .quote-photo { transform: none; }
+
+        /* Night: notes straighten when you point at them. */
+        #night .notes .note:hover, #night .notes .note:focus-within { transform: translateY(-2px); }
+
+        /* How: steps scroll past a pinned card on wide screens. */
+        .how-step { transition: border-color .3s ease; }
+        .how-step.on { border-color: var(--ink); }
+        @media (min-width: 900px) { .how-step { min-height: 46vh; } }
+        @media (max-width: 899px) {
+            .how-pane { display: block !important; }
+            .how-pane + .how-pane { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+        }
+        .how-pane.on .pill-hold i { transform: scaleX(1); }
+        @keyframes hold-fill { 0%, 15% { transform: scaleX(0); } 85%, 100% { transform: scaleX(1); } }
+
+        /* Way out: the hold-to-bail demo. */
+        .bail { margin-bottom: 14px; }
+        .bail-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; }
+        .bail-btn { position: relative; overflow: hidden; min-width: 200px; min-height: 52px; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .bail-btn i { position: absolute; inset: 0; background: #D9372B; transform: scaleX(0); transform-origin: left center; }
+        .bail-btn span { position: relative; }
+        .bail[data-phase="burning"] .bail-btn { opacity: .6; cursor: default; }
+        .bail[data-phase="done"] .bail-btn { display: none; }
+        .bail-clock { font-family: ui-monospace, Consolas, monospace; font-weight: 700; color: var(--ink-soft); }
+        .bail-say { margin: 12px 0 0; min-height: 1.4em; font-weight: 800; }
+        .bail-log { margin-top: 6px; }
+        .bail-log:empty { display: none; }
+        .tl.on { box-shadow: inset 0 -4px 0 var(--yellow); }
+
+        /* Looks: the section wears the app's real themes. */
+        #looks { background: var(--lk-bg); color: var(--ink); --rule: var(--lk-line); }
+        #looks[data-look="operator"] { --lk-bg: #F9F8F4; --paper-card: #FFFFFF; --ink: #002855; --ink-soft: #33537A; --lk-line: #002855; }
+        #looks[data-look="notebook"] { --lk-bg: #FBF7EA; --paper-card: #FFFFFF; --ink: #2F4A6D; --ink-soft: #4D719E; --lk-line: #2F4A6D; }
+        #looks[data-look="bento"] { --lk-bg: #ECEAF1; --paper-card: #FFFFFF; --ink: #17181C; --ink-soft: #5C5D62; --lk-line: #D9D3F0; }
+        #looks[data-look="botanical"] { --lk-bg: #F5EDE1; --paper-card: #F9F3E9; --ink: #1F4D2E; --ink-soft: #5C6B5A; --lk-line: #DDD1BF; }
+        #looks :focus-visible { outline-color: var(--ink); }
+        .looks-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 40px; align-items: center; margin-top: 32px; }
+        @media (max-width: 860px) { .looks-stage { grid-template-columns: 1fr; gap: 24px; } }
+        .look-picks { display: flex; flex-wrap: wrap; gap: 10px; }
+        .look-pick {
+            display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px;
+            font: inherit; font-weight: 800; font-size: .95rem; cursor: pointer;
+            color: var(--ink); background: transparent; border: var(--border) solid var(--ink); border-radius: var(--radius);
+        }
+        .look-pick i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--lk-bg); }
+        .look-pick[aria-pressed="true"] { background: var(--ink); color: var(--lk-bg); }
+        .look-shot { display: grid; margin-top: 0; }
+        .look-shot img { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 41 / 28; object-fit: cover; opacity: 0; }
+        .look-shot img.on { opacity: 1; }
+
+        /* Bookshelf: the right page swings open on its gutter hinge. */
+        @keyframes pg-turn { from { opacity: 0; transform: rotateY(-62deg); } }
+        @keyframes pg-dim { from { opacity: .4; } }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .hmark b { transition: transform .4s .15s cubic-bezier(.3, 1.6, .5, 1), opacity .4s .15s; }
+            .hmark b:first-child { transform: translateX(-10px); opacity: .35; }
+            .hmark b:last-child { transform: translateX(10px); opacity: .35; }
+            .in .hmark b { transform: none; opacity: 1; }
+            .ink-ul path { transition: stroke-dashoffset .72s .14s cubic-bezier(.4, .1, .25, 1); }
+
+            .denied-card.show { animation: stamp .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+            .quote-photo { transition: transform 2.4s ease-out; }
+
+            .night-text.in .note { animation: drop .7s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+            .night-text.in .note:nth-child(2) { animation-delay: .12s; }
+            .night-text.in .note:nth-child(3) { animation-delay: .24s; }
+            .night-visual.in .founder { animation: drop .7s .3s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+
+            .how-pane.on .pill-hold i { animation: hold-fill 2.6s ease-in-out infinite; }
+            .how-pane.on .wall { animation: stamp .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+
+            .bail-btn i, .fuse i { transition: transform .1s linear; }
+
+            #looks { transition: background-color .45s ease, color .45s ease; }
+            .look-shot img { transition: opacity .45s ease; }
+
+            .turn .pg.r { animation: pg-turn .24s cubic-bezier(.22, .61, .36, 1); }
+            .turn .pg.l { animation: pg-dim .2s; }
+
+            .ticker:hover .ticker-track { animation-play-state: paused; }
+            .btn:active, .add button:active, .look-pick:active, .chip:active { transform: scale(.96); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ink-ul path { stroke-dashoffset: 0 !important; }
+            .quote-photo { transform: none; }
+        }
     </style>
 </head>
 
@@ -1117,7 +1219,7 @@
 
 
         <!-- ── Quote band ──────────────────────────────────────────────────────── -->
-        <section class="quote-band" id="quote" aria-label="A note from 2am">
+        <section class="quote-band" id="quote" aria-label="A note from 2am" data-in>
             <div class="quote-photo" aria-hidden="true"></div>
             <figure class="wrap quote reveal">
                 <blockquote><p>restarted my laptop to get past my blocker. still on YouTube.</p></blockquote>
@@ -1126,7 +1228,6 @@
         </section>
 
         <!-- ── Your night ──────────────────────────────────────────────────────── -->
-        <!-- ── p. 01 ───────────────────────────────────────────────────────── -->
         <section id="night">
             <div class="wrap night-grid">
                 <div class="night-text reveal">
@@ -1266,6 +1367,16 @@
 
                 <div class="timeline-wrap">
                     <div class="exit-bird" id="exitBird" data-in aria-hidden="true"><i class="sp sp-idle"></i><i class="sp sp-sad"></i></div>
+                    <div class="feed bail" id="bail" data-phase="idle">
+                        <p class="feed-eyebrow">demo · hold for two seconds · the fuse runs 30× faster here</p>
+                        <div class="bail-row">
+                            <button type="button" class="btn btn-primary bail-btn" id="bailBtn"><i aria-hidden="true"></i><span>Bail out</span></button>
+                            <button type="button" class="btn" id="bailReset" hidden>Try again</button>
+                            <span class="bail-clock" id="bailClock" aria-hidden="true">fuse 0:00</span>
+                        </div>
+                        <p class="bail-say" id="bailSay" role="status" aria-live="polite"></p>
+                        <ul class="feed-list bail-log" id="bailLog" aria-hidden="true"></ul>
+                    </div>
                     <div class="fuse" aria-hidden="true"><i></i></div>
                     <div class="timeline">
                     <div class="tl"><b>0:00</b><span>hold Bail out for 2 seconds</span></div>
@@ -1309,32 +1420,27 @@
         </section>
 
         <!-- ── Looks ───────────────────────────────────────────────────────────── -->
-        <section id="looks">
+
+        <section id="looks" data-look="operator">
             <div class="wrap reveal">
                 <h2>Four looks</h2>
-                <div class="looks">
+                <div class="looks-stage">
                     <div>
-                        <div class="shot"><img src="look-operator.webp" width="820" height="560" loading="lazy" decoding="async"
-                                alt="Lock-In in the Operator theme."></div>
-                        <div class="look-name">Operator</div>
+                        <div class="look-picks" role="group" aria-label="Pick a look">
+                            <button type="button" class="look-pick" data-look="operator" aria-pressed="true"><i style="background:#002855"></i>Operator</button>
+                            <button type="button" class="look-pick" data-look="notebook" aria-pressed="false"><i style="background:#6A9BD8"></i>Notebook</button>
+                            <button type="button" class="look-pick" data-look="bento" aria-pressed="false"><i style="background:#CF4924"></i>Bento</button>
+                            <button type="button" class="look-pick" data-look="botanical" aria-pressed="false"><i style="background:#1F4D2E"></i>Botanical</button>
+                        </div>
+                        <p class="muted" style="margin-top:20px">Same enforcer underneath.</p>
                     </div>
-                    <div>
-                        <div class="shot"><img src="look-notebook.webp" width="820" height="560" loading="lazy" decoding="async"
-                                alt="Lock-In in the Notebook theme."></div>
-                        <div class="look-name">Notebook</div>
-                    </div>
-                    <div>
-                        <div class="shot"><img src="look-bento.webp" width="820" height="560" loading="lazy" decoding="async"
-                                alt="Lock-In in the Bento theme."></div>
-                        <div class="look-name">Bento</div>
-                    </div>
-                    <div>
-                        <div class="shot"><img src="look-botanical.webp" width="820" height="560" loading="lazy" decoding="async"
-                                alt="Lock-In in the Botanical theme."></div>
-                        <div class="look-name">Botanical</div>
+                    <div class="shot look-shot">
+                        <img src="look-operator.webp" width="820" height="560" loading="lazy" decoding="async" class="on" data-look="operator" alt="Lock-In in the Operator theme.">
+                        <img src="look-notebook.webp" width="820" height="560" loading="lazy" decoding="async" aria-hidden="true" data-look="notebook" alt="Lock-In in the Notebook theme.">
+                        <img src="look-bento.webp" width="820" height="560" loading="lazy" decoding="async" aria-hidden="true" data-look="bento" alt="Lock-In in the Bento theme.">
+                        <img src="look-botanical.webp" width="820" height="560" loading="lazy" decoding="async" aria-hidden="true" data-look="botanical" alt="Lock-In in the Botanical theme.">
                     </div>
                 </div>
-                <p class="muted" style="margin-top:20px">Same enforcer underneath.</p>
             </div>
         </section>
 
@@ -1793,7 +1899,6 @@
         <div class="wrap">© 2026 Lock-In · Made in Singapore · <a href="/privacy">Privacy</a></div>
     </footer>
 
-    <script src="motion.js" defer></script>
     <script src="site.js" defer></script>
 </body>
 
