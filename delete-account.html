@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete your account | Lock-In</title>
+    <meta name="description" content="Delete your Lock-In account and the data stored with it.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#1F1B24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #F2EDE3;
+            --navy: #0D1B2A;
+            --gold: #F5C842;
+            --forest: #2D4A3E;
+            --white: #FAFAF8;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-cream);
+            color: var(--navy);
+            font-family: var(--font-body);
+            line-height: 1.65;
+            padding-inline: 20px;
+        }
+
+        .wrap { max-width: 780px; margin: 0 auto; padding-block: 48px 72px; }
+
+        .back {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--navy);
+            text-decoration: none;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(44px, 9vw, 72px);
+            line-height: 0.95;
+            letter-spacing: 0.01em;
+            margin: 28px 0 8px;
+        }
+
+        .meta { font-family: var(--font-mono); font-size: 13px; opacity: 0.7; margin-bottom: 32px; }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            letter-spacing: 0.02em;
+            margin: 44px 0 12px;
+            padding-top: 12px;
+            border-top: 3px solid var(--navy);
+        }
+
+        h3 { font-size: 17px; margin: 22px 0 6px; }
+
+        p, li { font-size: 16px; }
+        p + p { margin-top: 12px; }
+        ul { margin: 10px 0 0 22px; }
+        li + li { margin-top: 6px; }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.86em;
+            background: rgba(13, 27, 42, 0.07);
+            padding: 1px 5px;
+            border-radius: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .callout {
+            background: var(--white);
+            border: 3px solid var(--navy);
+            box-shadow: 6px 6px 0 var(--navy);
+            padding: 18px 20px;
+            margin: 24px 0 8px;
+        }
+        .callout strong { display: block; font-size: 17px; margin-bottom: 4px; }
+
+        .table-scroll { overflow-x: auto; margin-top: 14px; border: 2px solid var(--navy); background: var(--white); }
+        table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14.5px; }
+        th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(13, 27, 42, 0.15); }
+        th { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--navy); color: var(--white); }
+        tr:last-child td { border-bottom: none; }
+        td:first-child { width: 26%; }
+
+        a { color: var(--forest); }
+        footer { margin-top: 56px; font-family: var(--font-mono); font-size: 13px; opacity: 0.75; }
+
+        /* ── Delete account (this page only) ── */
+        .lede { font-size: 17px; margin-bottom: 8px; }
+        .panel {
+            background: var(--white);
+            border: 3px solid var(--navy);
+            box-shadow: 6px 6px 0 var(--navy);
+            padding: 22px 20px;
+            margin: 28px 0 8px;
+        }
+        .panel h2 { margin: 0 0 14px; padding-top: 0; border-top: 0; font-size: 30px; line-height: 1.05; overflow-wrap: anywhere; }
+        .panel h2[tabindex="-1"]:focus { outline: none; }
+        /* The handle as typed: Bebas has no lower case. */
+        #confirmName { font-family: "IBM Plex Mono", monospace; font-size: 0.8em; text-transform: none; letter-spacing: 0; }
+        .field + .field { margin-top: 14px; }
+        label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        input[type="email"], input[type="password"] {
+            width: 100%; font: inherit; font-size: 16px; color: var(--navy);
+            background: var(--white); border: 2px solid var(--navy); border-radius: 0;
+            padding: 10px 12px;
+        }
+        .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+        button {
+            font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;
+            padding: 11px 18px; border: 2px solid var(--navy); border-radius: 0;
+            background: var(--white); color: var(--navy);
+        }
+        button.danger { background: #9B1C1C; border-color: #9B1C1C; color: var(--white); }
+        button.link {
+            border: 0; background: none; padding: 4px 0; font-weight: 600; font-size: 15px;
+            color: var(--forest); text-decoration: underline;
+        }
+        button:disabled { opacity: 0.55; cursor: progress; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .msg { margin-top: 14px; font-size: 15.5px; }
+        .msg:empty { display: none; }
+        .msg.bad { border-left: 4px solid #9B1C1C; padding-left: 10px; }
+        .msg.ok { border-left: 4px solid var(--forest); padding-left: 10px; }
+        .notes { margin-top: 28px; }
+        .notes p { font-size: 15px; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <a class="back" href="/">&larr; lockinme.com</a>
+
+        <h1>Delete your Lock-In account</h1>
+        <p class="lede">This deletes your Lock-In account, username, settings, session history (laptop and phone) and any answers you gave us. It can't be undone.</p>
+
+        <noscript><p class="msg bad">This page needs JavaScript to delete your account. Without it, email <a href="mailto:support@lockinme.com">support@lockinme.com</a> from your account's email address.</p></noscript>
+
+        <!-- 1. Sign in. Nothing is deleted here. -->
+        <section class="panel" id="stepSignIn" aria-labelledby="signInTitle">
+            <h2 id="signInTitle" tabindex="-1">Sign in to continue</h2>
+            <form id="signInForm" novalidate>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="danger" id="signInBtn">Delete my account</button>
+                    <button type="button" class="link" id="forgotBtn">Forgot your password?</button>
+                </div>
+            </form>
+            <p class="msg" id="signInMsg" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- 2. Confirm. Only Delete here deletes anything. -->
+        <section class="panel" id="stepConfirm" aria-labelledby="confirmTitle" hidden>
+            <h2 id="confirmTitle" tabindex="-1">Delete everything for <span id="confirmName"></span>?</h2>
+            <p>Your account, username, settings, and session history from your laptop and phone go now, and can't be brought back.</p>
+            <div class="actions">
+                <button type="button" class="danger" id="confirmBtn">Delete</button>
+                <button type="button" id="cancelBtn">Cancel</button>
+            </div>
+            <p class="msg" id="confirmMsg" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- 3. Done, or a partial result that says exactly what's left. -->
+        <section class="panel" id="stepDone" aria-labelledby="doneTitle" hidden>
+            <h2 id="doneTitle" tabindex="-1">Your account and data are deleted.</h2>
+            <p id="doneMsg"></p>
+        </section>
+
+        <div class="notes">
+            <p>Can't sign in? Email <a href="mailto:support@lockinme.com">support@lockinme.com</a> from your account's email address and we'll delete everything within 30 days.</p>
+            <p>Sessions saved only on your phone or laptop stay there until you uninstall the app.</p>
+            <p>Deleting your account doesn't cancel a Google Play subscription. Cancel it first in Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions.</p>
+            <p>What we store and why: <a href="/privacy">privacy policy</a>.</p>
+        </div>
+
+        <footer>&copy; 2026 Lock-In</footer>
+    </main>
+    <script src="/delete-account.js" defer></script>
+</body>
+
+</html>
