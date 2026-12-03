@@ -424,7 +424,7 @@
         var w = Math.round(o.span.offsetWidth) - off;
         if (w <= 0) return;
         o.svg.style.left = off + 'px';
-        o.svg.style.width = w + 'px';
+        o.svg.style.width = off ? 'calc(100% - ' + off + 'px)' : '';
         o.svg.setAttribute('viewBox', '0 0 ' + w + ' 12');
         o.path.setAttribute('d', inkPath(w));
         var len = o.path.getTotalLength();
