@@ -967,18 +967,18 @@
 
         /* Way out: idle on the bail card, sad while the fuse burns. */
         .timeline-wrap { position: relative; }
-        .exit-bird { position: absolute; right: 6px; top: -128px; width: 168px; height: 152px; transform: scaleX(-1) scale(.85); transform-origin: bottom center; pointer-events: none; }
+        .exit-bird { position: absolute; right: 6px; top: -120px; width: 168px; height: 152px; transform: scaleX(-1); pointer-events: none; }
         .exit-bird .sp-sad { top: -17px; opacity: 0; }
         .exit-bird.sad .sp-sad { opacity: 1; }
         .exit-bird.sad .sp-idle { opacity: 0; }
-        @media (max-width: 899px) { .exit-bird { position: relative; right: auto; top: auto; margin: 0 0 -28px auto; } }
+        @media (max-width: 899px) { .exit-bird { position: relative; right: auto; top: auto; margin: 0 0 -32px auto; } }
 
         /* Pack: walks in along the bottom edge once, then stands. */
         #pack { position: relative; padding-bottom: calc(var(--section-y) + 120px); }
         .pk-walk { position: absolute; left: 0; right: 0; bottom: 0; height: 152px; overflow: hidden; pointer-events: none; }
-        .pk-mover { position: absolute; inset: 0; transform: translateX(calc(58% - 84px)); }
+        .pk-mover { position: absolute; inset: 0; transform: translateX(calc(58% - 84px)); transform: translateX(round(58% - 84px, 1px)); }
         .pk-walk .sp-walk { opacity: 0; }
-        @keyframes pk-walk { from { transform: translateX(-170px); } to { transform: translateX(calc(58% - 84px)); } }
+        @keyframes pk-walk { from { transform: translateX(-170px); } to { transform: translateX(calc(58% - 84px)); transform: translateX(round(58% - 84px, 1px)); } }
 
         @media (prefers-reduced-motion: no-preference) {
             .perch.ready:not(.perched) .bird { animation: p-fly 3.2s cubic-bezier(.25, .8, .3, 1) .5s both; }
