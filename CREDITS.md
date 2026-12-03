@@ -11,8 +11,9 @@ Unsplash+ or Getty image.
 | `img/night-desk-1920.webp`, `img/night-desk-960.webp` | [Laptop and lamp on a wooden desk at night](https://unsplash.com/photos/laptop-and-lamp-on-a-wooden-desk-at-night-PaCrOFNNBz4) | Avtar Singh |
 | `img/parrot-real.webp` | [A close up of a bird on a branch](https://unsplash.com/photos/a-close-up-of-a-bird-on-a-branch-jVn2apilM2I) | Kathrine Heigan |
 
-Resized, cropped (parrot, 4:5) and converted to WebP. The night photo is
-darkened on the page with a CSS overlay; the file itself is unedited.
+Resized, cropped (parrot, 4:5) and converted to WebP. In the night photo the
+laptop's bezel lettering is painted out (no brand is readable); it is darkened
+on the page with a CSS overlay.
 
 ## Parrot sprites
 
