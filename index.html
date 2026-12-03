@@ -50,6 +50,18 @@
 
     <style>
         /* ── Tokens — the app's Notebook theme, on paper ────────────────────── */
+        /* Arial sized to Archivo's body text, so the text that shows before
+           the web font arrives takes the same room and nothing below it moves
+           on the swap. */
+        @font-face {
+            font-family: 'Archivo Fallback';
+            src: local('Arial'), local('ArialMT');
+            size-adjust: 98.5%;
+            ascent-override: 89.3%;
+            descent-override: 21.3%;
+            line-gap-override: 0%;
+        }
+
         :root {
             --paper: #FBF8F0;
             --paper-card: #FFFFFF;
@@ -71,7 +83,7 @@
             --border: 2px;
             --section-y: 88px;
 
-            --font: 'Archivo', system-ui, -apple-system, sans-serif;
+            --font: 'Archivo', 'Archivo Fallback', system-ui, -apple-system, sans-serif;
             --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
 
             --mark: #2B2033;   /* brand ink */
@@ -151,7 +163,7 @@
         section { padding: var(--section-y) 0; border-top: 1px solid var(--rule); }
         section:first-of-type { border-top: 0; }
 
-        .lede { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 54ch; color: var(--ink); }
+        .lede { font-size: clamp(1.02rem, 1.6vw, 1.2rem); max-width: 30.94em; /* 54ch of Archivo, fixed across the font swap */ color: var(--ink); }
         .muted { color: var(--ink-soft); }
         .small { font-size: 0.86rem; }
 
@@ -180,7 +192,7 @@
         /* Microsoft Store badge (Microsoft's own artwork, unaltered) + the
            installer as a smaller second option underneath. */
         .get { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-        .get p { margin: 0; max-width: 52ch; }
+        .get p { margin: 0; max-width: 29.8em; }   /* 52ch of Archivo */
         .store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
         .store-badge img { display: block; height: 56px; width: auto; }
         .store-badge:hover { transform: translateY(-1px); }
@@ -223,9 +235,9 @@
         }
         @keyframes wm-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
         .nav-links { display: flex; gap: 22px; align-items: center; }
-        .nav-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; color: var(--ink-soft); }
+        .nav-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
         .nav-links a:hover { color: var(--ink); }
-        @media (max-width: 719px) { .nav-links { display: none; } }
+        @media (max-width: 759px) { .nav-links { display: none; } }   /* below this the links would wrap, and the header's height would hang on the font */
 
         /* ── Hero ───────────────────────────────────────────────────────────── */
         .hero { padding-top: 60px; }
