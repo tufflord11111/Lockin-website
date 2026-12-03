@@ -108,7 +108,7 @@
         <a class="back" href="/">&larr; lockinme.com</a>
 
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: 3 December 2026 &bull; Applies to the Lock-In desktop app (including the parrot companion added in 1.3.0 and the changes in 1.3.1), the Lock-In web app, and the Lock-In Web Guard Chrome extension (version 1.2.1 and later; where 1.3.1 works differently, this page says so)</p>
+        <p class="meta">Last updated: 3 December 2026 &bull; Applies to the Lock-In desktop app (including the parrot companion added in 1.3.0 and the changes in 1.3.1), the Lock-In web app, the Lock-In Web Guard Chrome extension, and Lock-In for Android (in its own section below) (version 1.2.1 and later; where 1.3.1 works differently, this page says so)</p>
 
         <p>Lock-In is a focus tool. To do its job it needs a small account record: your handle, your blocklists, and your focus sessions. This page lists everything the apps store about you, why, for how long, and how to delete it. It describes what the software actually does, not what it might do.</p>
 
@@ -266,6 +266,16 @@
             <li>Data stored on your own devices, listed above. Uninstall the app or extension to remove it.</li>
         </ul>
         <p>The web app does not yet have a delete button. If you use Lock-In only on the web, email us and we will delete your account and data.</p>
+
+        <h2>Lock-In for Android</h2>
+        <p><b>What stays on your phone.</b> The apps you choose to block, your daily limits and pauses, your weekly goal, your answer to the hours question, and what you&rsquo;d do with the time back. None of this is sent to us.</p>
+        <p><b>Usage access.</b> While a session is running, or while you have a daily limit or a pause before an app opens, Lock-In checks which app is open so it can cover a blocked app or show the limit or pause screen. When no session is running and no limit or pause is set, it doesn&rsquo;t check. For the apps you put a limit or pause on, it counts the minutes used and the times opened each day, kept on your phone for 21 days to run the limit and show your day. It doesn&rsquo;t keep a log of the other apps you open, and it never sends any of this anywhere.</p>
+        <p><b>Display over other apps.</b> Used only to show the block, limit or pause screen on top of an app. Lock-In can&rsquo;t read what&rsquo;s on your screen.</p>
+        <p><b>Notifications.</b> Used to show the session timer, to tell you if a session or a limit broke, when a scheduled session starts or a limit is running out, and for a weekly recap.</p>
+        <p><b>If you sign in.</b> Signing in is optional. If you do, we store your email address and username (through Firebase Authentication and Firebase Realtime Database, hosted in Singapore), plus a record of each finished session: when it ended and how long it ran, how it ended (completed, ended early, bailed out) and the reason, and that it came from Android, and your minutes per day. While a session runs, we store it (its start and end time, the goal and the sites it blocks, if any) so your laptop can follow it, and your phone&rsquo;s model name (for example &ldquo;pixel 8&rdquo;) with a push token, so a session started on your laptop can reach your phone. If you answer the Pro question, we store that answer. We use this to show your history across devices and to decide what to build.</p>
+        <p><b>What we don&rsquo;t do.</b> No ads, no selling or sharing your data, no reading your messages, contacts, location or screen.</p>
+        <p id="delete-account"><b>Deleting your account.</b> In the app: Settings, then Delete account. This deletes your account, username and every session record and answer stored with us, straight away. Sessions saved only on your phone stay there until you clear them or uninstall; the app asks which you want. Without the app: use the form at <a href="/delete-account">lockinme.com/delete-account</a>, or email <a href="mailto:support@lockinme.com">support@lockinme.com</a> from the address on your account, and we delete everything within 30 days.</p>
+        <p><b>Contact.</b> Questions about your data: <a href="mailto:support@lockinme.com">support@lockinme.com</a>.</p>
 
         <h2>Website quiz</h2>
         <p class="meta">Added 23 October 2026</p>
