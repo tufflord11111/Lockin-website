@@ -266,33 +266,6 @@
         hoursOut.textContent = hoursLabel(Number(hoursInput.value));
     }
 
-    /* ── Pack Pro (fake door) ─────────────────────────────
-       One click per browser, counted once. localStorage is wrapped
-       because it throws in a private window with site data blocked,
-       and a counter is not worth breaking the page over. */
-    var payBtn = document.getElementById('payIntent');
-    var payNoted = document.getElementById('payNoted');
-    if (payBtn && payNoted) {
-        var FLAG = 'lockin.payIntent';
-        var showNoted = function () {
-            payBtn.hidden = true;
-            payNoted.hidden = false;
-        };
-        var already = false;
-        try { already = localStorage.getItem(FLAG) === '1'; } catch (e) { /* no storage */ }
-        if (already) showNoted();
-
-        payBtn.addEventListener('click', function () {
-            showNoted();
-            try { localStorage.setItem(FLAG, '1'); } catch (e) { /* no storage */ }
-            research('/research/payIntent.json', {
-                plan: 'pack-pro-3sgd',
-                ts: { '.sv': 'timestamp' },
-                v: 1
-            });
-        });
-    }
-
     /* ── Hold to bail out (demo) ──────────────────────────
        Same rules as the app, 30x faster: hold two seconds, then a
        five-minute fuse during which blocking carries on, then the
