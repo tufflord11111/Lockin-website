@@ -417,8 +417,14 @@
     };
 
     var sizeInk = function (o, keepDrawn) {
-        var w = Math.round(o.span.offsetWidth);
-        if (!w) return;
+        /* On a one-line heading the line starts after the [•] mark; on a
+           wrapped one it runs under the whole last line. */
+        var oneLine = o.span.offsetHeight < o.lead.getBoundingClientRect().height * 1.5;
+        var off = oneLine ? Math.round(o.mark.offsetWidth + parseFloat(getComputedStyle(o.mark).marginRight)) : 0;
+        var w = Math.round(o.span.offsetWidth) - off;
+        if (w <= 0) return;
+        o.svg.style.left = off + 'px';
+        o.svg.style.width = w + 'px';
         o.svg.setAttribute('viewBox', '0 0 ' + w + ' 12');
         o.path.setAttribute('d', inkPath(w));
         var len = o.path.getTotalLength();
@@ -441,14 +447,29 @@
         svg.appendChild(path);
         span.appendChild(svg);
 
+        /* [•] and the first word share one unbreakable span, so the mark
+           never sits on a line of its own. */
         var mark = document.createElement('span');
         mark.className = 'hmark';
         mark.setAttribute('aria-hidden', 'true');
         mark.innerHTML = '<b>[</b><i>\u2022</i><b>]</b>';
-        h2.insertBefore(mark, span);
+        var lead = document.createElement('span');
+        lead.className = 'h2-lead';
+        lead.appendChild(mark);
+        var t = span.firstChild;
+        while (t && !(t.nodeType === 3 && t.data.trim())) t = t.nextSibling;
+        if (t) {
+            var m = /^\s*\S+/.exec(t.data);
+            var rest = t.splitText(m[0].length);
+            lead.appendChild(document.createTextNode(m[0].replace(/^\s+/, '')));
+            span.insertBefore(lead, rest);
+            span.removeChild(t);
+        } else {
+            span.insertBefore(lead, span.firstChild);
+        }
         if (!h2.closest('.reveal')) h2.classList.add('in');
 
-        var o = { span: span, svg: svg, path: path, drawn: false, section: h2.closest('section') || h2 };
+        var o = { span: span, mark: mark, lead: lead, svg: svg, path: path, drawn: false, section: h2.closest('section') || h2 };
         sizeInk(o);
         inks.push(o);
     });
