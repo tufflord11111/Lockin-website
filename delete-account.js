@@ -4,7 +4,9 @@
      1. sign in with the password (a fresh sign-in, which Firebase needs
         before it deletes an account);
      2. find every usernames/{key} this account owns, by value;
-     3. one atomic write: users/{uid} and each of those keys set to null;
+     3. one atomic write: users/{uid} and each of those keys set to null,
+        plus this account's friend links the rules let its own token
+        remove (see friendLinks below);
      4. only if 3 worked, delete the sign-in itself.
    Firebase over REST with the user's own ID token, so the database rules
    decide exactly as they do for the apps. No admin key, no server code.
@@ -32,7 +34,7 @@
     var confirmBtn = $('confirmBtn'), cancelBtn = $('cancelBtn');
 
     /* What the confirm step needs; dropped on Cancel and after the delete. */
-    var session = null; // { idToken, uid, owned: [keys], at }
+    var session = null; // { idToken, uid, owned: [keys], friends: [uids], incoming: [uids], at, name }
 
     function show(name, focusId) {
         Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
@@ -128,17 +130,22 @@
         authPost('signInWithPassword', payload).then(function (r) {
             payload = null;
             if (!r.ok) throw { message: authProblem(authCode(r)) };
-            var s = { idToken: r.body.idToken, uid: r.body.localId, owned: [], at: Date.now(), name: '' };
+            var s = { idToken: r.body.idToken, uid: r.body.localId, owned: [], friends: [], incoming: [], at: Date.now(), name: '' };
             // Every handle this account owns, from the index (the rules allow exactly this query).
             var q = '&orderBy=' + encodeURIComponent('"$value"') + '&equalTo=' + encodeURIComponent('"' + s.uid + '"');
             return Promise.all([
                 call(dbUrl('/usernames', s.idToken, q), { method: 'GET' }),
-                call(dbUrl('/users/' + s.uid + '/public/userName', s.idToken), { method: 'GET' })
+                call(dbUrl('/users/' + s.uid + '/public/userName', s.idToken), { method: 'GET' }),
+                // Friend links: your own list, and requests sent to you (the only friend data your token can read).
+                call(dbUrl('/users/' + s.uid + '/friends', s.idToken, '&shallow=true'), { method: 'GET' }),
+                call(dbUrl('/friendRequests/' + s.uid, s.idToken, '&shallow=true'), { method: 'GET' })
             ]).then(function (res) {
                 if (!res[0].ok) throw { message: 'Signed in, but couldn’t read your account (' + res[0].status + '). Nothing was deleted. Try again in a moment.' };
                 s.owned = res[0].body ? Object.keys(res[0].body) : [];
                 var shown = res[1].ok && typeof res[1].body === 'string' ? res[1].body : '';
                 s.name = shown || s.owned[0] || mailAddr;
+                s.friends = keysOf(res[2]);
+                s.incoming = keysOf(res[3]);
                 return s;
             });
         }).then(function (s) {
@@ -202,15 +209,27 @@
         busy(true, [confirmBtn, cancelBtn]);
         say(confirmMsg, 'Deleting…');
 
-        // One multi-path write: the whole users/{uid} subtree and every handle, or nothing.
-        var updates = {};
-        updates['users/' + s.uid] = null;
-        s.owned.forEach(function (k) { updates['usernames/' + k] = null; });
+        // One multi-path write: the whole users/{uid} subtree, every handle and the
+        // friend links, or nothing.
+        var core = {};
+        core['users/' + s.uid] = null;
+        s.owned.forEach(function (k) { core['usernames/' + k] = null; });
+        var links = friendLinks(s);
+        var all = {};
+        Object.keys(core).forEach(function (k) { all[k] = null; });
+        Object.keys(links).forEach(function (k) { all[k] = null; });
+        var linksLeft = false;
 
-        call(dbUrl('/', s.idToken), {  // the database root: /.json
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(updates)
+        patch(s, all).then(function (r) {
+            // If the rules refuse the friend links, they must not block the delete:
+            // try once more with the account alone.
+            if ((r.status === 401 || r.status === 403) && Object.keys(links).length) {
+                return patch(s, core).then(function (r2) {
+                    if (r2.ok) linksLeft = true;
+                    return r2;
+                });
+            }
+            return r;
         }).then(function (r) {
             if (!r.ok) {
                 // Atomic: a refused write removed nothing. The rules refuse it while a
@@ -226,7 +245,8 @@
             return authPost('delete', { idToken: s.idToken }).then(function (d) {
                 session = null;
                 if (d.ok) {
-                    $('doneMsg').textContent = 'You’re signed out everywhere. Sessions saved only on your phone or laptop stay there until you uninstall the app.';
+                    $('doneMsg').textContent = 'You’re signed out everywhere. Sessions saved only on your phone or laptop stay there until you uninstall the app.' +
+                        (linksLeft ? ' Your user ID may still be listed by friends you had; it points to nothing now. Email ' + SUPPORT + ' to have it removed.' : '');
                     show('done', 'doneTitle');
                     return;
                 }
@@ -248,6 +268,34 @@
             busy(false, [confirmBtn, cancelBtn]);
         });
     });
+
+    function keysOf(r) {
+        return r.ok && r.body && typeof r.body === 'object' ? Object.keys(r.body) : [];
+    }
+
+    /* Friend links this account can remove with its own token (live rules
+       rules-2026-12-03): for each friend on its list and each user who sent
+       it a request, their users/{fid}/friends/{uid}; every request sent to it
+       (friendRequests/{uid}); and every request it sent, which the rules only
+       allow to someone on its own list (friendRequests/{fid}/{uid}). Lists
+       held only by other users can't be read, so links to it from someone
+       not on its list and with no request pending stay behind. */
+    function friendLinks(s) {
+        var out = {};
+        var ok = function (k) { return /^[A-Za-z0-9_-]{1,128}$/.test(k) && k !== s.uid; };
+        s.friends.concat(s.incoming).filter(ok).forEach(function (fid) { out['users/' + fid + '/friends/' + s.uid] = null; });
+        out['friendRequests/' + s.uid] = null;
+        s.friends.filter(ok).forEach(function (fid) { out['friendRequests/' + fid + '/' + s.uid] = null; });
+        return out;
+    }
+
+    function patch(s, updates) {
+        return call(dbUrl('/', s.idToken), {  // the database root: /.json
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updates)
+        });
+    }
 
     /* The data went, the sign-in didn't: say exactly that. */
     function partial(code) {
